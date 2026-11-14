@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moment by Syl — Wedding Content Creator</title>
+  
+  <!-- Google Fonts: Cormorant Garamond (Serif Elegan) & Plus Jakarta Sans (Clean Modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B1325', // Midnight navy background persis gambar
+              dark: '#070C18',
+              card: '#121D36',
+              border: '#1E2B48',
+            },
+            gold: {
+              DEFAULT: '#CAA05B', // Warna mustard gold tombol BOOK NOW & CEK TANGGAL KOSONG
+              hover: '#B88F4A',
+              light: '#E5C992',
+            },
+            wa: {
+              DEFAULT: '#25D366',
+              hover: '#20BA5A',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+</head>
+<body class="bg-navy text-white font-sans antialiased selection:bg-gold/30 selection:text-white min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ========================================================
+       1. HEADER & NAVIGATION BAR
+       ======================================================== -->
+  <header id="main-header" class="sticky top-0 z-50 w-full transition-all duration-300 bg-navy/95 backdrop-blur-md border-b border-navy-border/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 md:h-24 transition-all duration-300" id="navbar-container">
+        
+        <!-- BRAND LOGO (Wordmark Serif Italic Putih) -->
+        <a href="index.html" class="flex items-center focus:outline-none">
+          <span class="font-serif italic text-2xl sm:text-3xl text-white tracking-wide hover:text-gold transition-colors duration-200">
+            Moment by syl
+          </span>
+        </a>
+
+        <!-- DESKTOP NAVIGATION LINKS -->
+        <nav class="hidden md:flex items-center space-x-6 lg:space-x-8" aria-label="Navigasi Utama">
+          <!-- Menu Beranda -->
+          <a href="index.html" class="text-sm lg:text-base font-normal text-white hover:text-gold transition-colors">
+            Beranda
+          </a>
+
+          <!-- Menu Tentang Kami -->
+          <a href="tentang-kami.html" class="text-sm lg:text-base font-normal text-gray-200 hover:text-gold transition-colors">
+            Tentang Kami
+          </a>
+
+          <!-- Menu Blog dengan Dropdown -->
+          <div class="relative group" id="blog-dropdown-wrapper">
+            <button 
+              id="blog-dropdown-btn" 
+              type="button" 
+              class="flex items-center gap-1.5 text-sm lg:text-base font-normal text-gray-200 hover:text-gold transition-colors focus:outline-none"
+              aria-expanded="false" 
+              aria-haspopup="true">
+              <span>Blog</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu Box -->
+            <div 
+              id="blog-dropdown-menu"
+              class="absolute left-0 mt-2 w-52 rounded-lg bg-navy-card/95 backdrop-blur-md shadow-2xl border border-navy-border py-2 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+              <a href="blog-why-us.html" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
+                ✦ Why Us?
+              </a>
+              <a href="blog.html?category=tips-guide" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
+                ✦ Tips &amp; Guide
+              </a>
+              <a href="blog.html?category=wedding-trends" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
+                ✦ Wedding Trends
+              </a>
+              <a href="blog.html?category=inspiration" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
+                ✦ Inspiration
+              </a>
+            </div>
+          </div>
+
+          <!-- Menu Layanan -->
+          <a href="#layanan" class="text-sm lg:text-base font-normal text-gray-200 hover:text-gold transition-colors">
+            Layanan
+          </a>
+
+          <!-- Menu Kontak -->
+          <a href="kontak.html" class="text-sm lg:text-base font-normal text-gray-200 hover:text-gold transition-colors">
+            Kontak
+          </a>
+
+          <!-- DESKTOP CTA BUTTON: BOOK NOW -->
+          <a 
+            href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20ingin%20booking%20jadwal%20Wedding%20Content%20Creator" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-block px-6 py-2.5 rounded bg-gold hover:bg-gold-hover text-white text-xs lg:text-sm font-semibold tracking-wider uppercase shadow transition-all duration-200 transform hover:-translate-y-0.5">
+            BOOK NOW
+          </a>
+        </nav>
+
+        <!-- MOBILE HAMBURGER BUTTON -->
+        <div class="flex md:hidden items-center">
+          <button 
+            id="mobile-menu-btn" 
+            type="button" 
+            class="p-2 rounded-lg text-white hover:text-gold hover:bg-navy-card focus:outline-none transition-colors"
+            aria-label="Buka Menu" 
+            aria-expanded="false">
+            <svg id="hamburger-icon" class="w-7 h-7 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <div 
+      id="mobile-menu" 
+      class="hidden md:hidden border-t border-navy-border/60 bg-navy/98 backdrop-blur-lg px-4 pt-4 pb-6 space-y-2 transition-all duration-300">
+      
+      <a href="index.html" class="block px-4 py-3 rounded-lg text-base font-medium bg-navy-card text-white">
+        Beranda
+      </a>
+
+      <a href="tentang-kami.html" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors">
+        Tentang Kami
+      </a>
+
+      <div>
+        <button 
+          id="mobile-blog-btn" 
+          type="button" 
+          class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors focus:outline-none">
+          <span>Blog</span>
+          <svg id="mobile-blog-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="mobile-blog-sublinks" class="hidden pl-6 pr-2 py-2 space-y-1 bg-navy-card/40 rounded-lg mt-1">
+          <a href="blog-why-us.html" class="block py-2 text-sm text-gray-300 hover:text-white">✦ Why Us?</a>
+          <a href="blog.html?category=tips-guide" class="block py-2 text-sm text-gray-300 hover:text-white">✦ Tips &amp; Guide</a>
+          <a href="blog.html?category=wedding-trends" class="block py-2 text-sm text-gray-300 hover:text-white">✦ Wedding Trends</a>
+          <a href="blog.html?category=inspiration" class="block py-2 text-sm text-gray-300 hover:text-white">✦ Inspiration</a>
+        </div>
+      </div>
+
+      <a href="#layanan" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors">
+        Layanan
+      </a>
+
+      <a href="kontak.html" class="block px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors">
+        Kontak
+      </a>
+
+      <div class="pt-4 mt-2 border-t border-navy-border/60">
+        <a 
+          href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20ingin%20booking%20jadwal" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="flex items-center justify-center w-full py-3 px-4 rounded bg-gold text-white text-sm font-semibold tracking-wider uppercase shadow">
+          BOOK NOW
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================
+       AREA KONTEN UTAMA (MAIN CONTENT)
+       ======================================================== -->
+  <main class="flex-grow">
+
+    <!-- ========================================================
+         2. HERO SECTION (Full Video Background + Justified Centered Typography)
+         ======================================================== -->
+    <section id="hero" class="relative overflow-hidden min-h-[640px] lg:min-h-[720px] flex items-center justify-center pt-20 pb-24 sm:py-28 lg:py-36">
+      
+      <!-- BACKGROUND VIDEO ASET: assets/recap.mp4 (Smooth GPU-Accelerated Autoplay) -->
+      <div class="absolute inset-0 w-full h-full overflow-hidden -z-0">
+        <video 
+          id="hero-video"
+          class="w-full h-full object-cover object-center pointer-events-none transform-gpu will-change-transform"
+          autoplay 
+          loop 
+          playsinline
+          poster="assets/home.png"
+          preload="auto"
+          style="transform: translateZ(0);">
+          <source src="assets/recap.mp4" type="video/mp4">
+          Browser Anda tidak mendukung video HTML5.
+        </video>
+        <!-- Overlay Gelap Sinematik agar Teks Tetap Sangat Terbaca & Kontras -->
+        <div class="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/70 to-navy/95 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-black/35 pointer-events-none"></div>
+      </div>
+
+      <!-- KONTEN HERO: TEKS RATA TENGAH DENGAN TYPOGRAPHY MEWAH -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex flex-col items-center justify-center text-center">
+        
+        <!-- Category Tag / Sub-label -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/30 backdrop-blur-md mb-6 shadow-lg">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+          <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase">
+            WEDDING CONTENT CREATOR
+          </p>
+        </div>
+
+        <!-- Headline Utama (Besar, Serif Italic Putih) -->
+        <h1 class="font-serif italic font-normal text-5xl sm:text-7xl md:text-8xl lg:text-[90px] leading-[1.1] text-white mb-6 tracking-wide drop-shadow-2xl text-center">
+          Moment by syl
+        </h1>
+
+        <!-- Subheadline (Rata Tengah Sempurna) -->
+        <div class="max-w-2xl mx-auto mb-10 text-center">
+          <p class="font-sans text-gray-200 text-base sm:text-lg md:text-xl leading-relaxed font-light text-center tracking-wide drop-shadow-md">
+            Abadikan harimu, nikmati setiap momen, dan simpan selamanya!
+          </p>
+        </div>
+
+        <!-- Tombol CTA Emas: CEK TANGGAL KOSONG -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+          <a 
+            href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20ingin%20cek%20ketersediaan%20tanggal%20pernikahan" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gold hover:bg-gold-hover text-navy text-xs sm:text-sm font-bold tracking-wider uppercase shadow-2xl hover:shadow-gold/30 hover:scale-105 transition-all duration-300 group">
+            <span>CEK TANGGAL KOSONG</span>
+            <span class="text-base group-hover:translate-x-1.5 transition-transform duration-200">→</span>
+          </a>
+
+          <a 
+            href="#kenapa-kami"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-navy-card/80 hover:bg-navy-card border border-navy-border hover:border-gold/50 text-white text-xs sm:text-sm font-medium tracking-wider uppercase backdrop-blur-md transition-all duration-200">
+            <span>Pelajari Layanan</span>
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================
+         3. SECTION: KENAPA MEMILIH KAMI? (VALUE PROPOSITION)
+         ======================================================== -->
+    <section id="kenapa-kami" class="relative py-20 lg:py-28 bg-[#070D1A] border-t border-navy-border/40">
+      
+      <!-- Dekorasi Cahaya Halus -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-gold/5 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Section Header (Tengah) -->
+        <div class="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+          <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-3">
+            ✦ KEUNGGULAN KAMI ✦
+          </p>
+          <h2 class="font-serif italic font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-5">
+            Kenapa Memilih Kami?
+          </h2>
+          <div class="w-16 h-0.5 bg-gold/60 mx-auto mb-6"></div>
+          <p class="font-sans text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed font-light">
+            Kami menghadirkan standar baru dalam dokumentasi pernikahan: cepat, estetis, dan menangkap momen emosional tanpa rasa canggung di depan kamera.
+          </p>
+        </div>
+
+        <!-- 4 Pilar Keunggulan Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          
+          <!-- KARTU 1: Raw Files dalam 24 Jam -->
+          <div class="group relative rounded-2xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/60 p-7 sm:p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col items-start">
+            <div class="w-14 h-14 rounded-xl bg-gold/15 text-gold flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+              <!-- Ikon Jam / 24 Jam -->
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif italic text-2xl text-white mb-3 group-hover:text-gold transition-colors">
+              Raw Files 24 Jam
+            </h3>
+            <p class="text-sm text-gray-300 leading-relaxed font-light">
+              Semua file mentah video dan foto tanpa kompresi diserahkan maksimal dalam kurun waktu 24 jam via Google Drive, siap Anda simpan dan bagikan.
+            </p>
+          </div>
+
+          <!-- KARTU 2: Editing Video Siap Unggah -->
+          <div class="group relative rounded-2xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/60 p-7 sm:p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col items-start">
+            <div class="w-14 h-14 rounded-xl bg-gold/15 text-gold flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+              <!-- Ikon Video Reels / Smartphone 9:16 -->
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-serif italic text-2xl text-white mb-3 group-hover:text-gold transition-colors">
+              Video Siap Unggah
+            </h3>
+            <p class="text-sm text-gray-300 leading-relaxed font-light">
+              Hasil editan video vertikal (format 9:16) dikurasi dengan audio tren terkini, pas untuk Instagram Reels, TikTok, dan story pernikahan Anda.
+            </p>
+          </div>
+
+          <!-- KARTU 3: Behind the Scene Natural -->
+          <div class="group relative rounded-2xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/60 p-7 sm:p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col items-start">
+            <div class="w-14 h-14 rounded-xl bg-gold/15 text-gold flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+              <!-- Ikon Hati / Candid Natural -->
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif italic text-2xl text-white mb-3 group-hover:text-gold transition-colors">
+              Behind The Scene Natural
+            </h3>
+            <p class="text-sm text-gray-300 leading-relaxed font-light">
+              Menangkap canda tawa spontan, momen haru, dan detail di balik layar secara hangat dan jujur tanpa pose kaku yang melelahkan.
+            </p>
+          </div>
+
+          <!-- KARTU 4: Kamera & Alat Berkualitas -->
+          <div class="group relative rounded-2xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/60 p-7 sm:p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col items-start">
+            <div class="w-14 h-14 rounded-xl bg-gold/15 text-gold flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+              <!-- Ikon Gadget / Kamera & Stabilizer -->
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-serif italic text-2xl text-white mb-3 group-hover:text-gold transition-colors">
+              Alat Profesional
+            </h3>
+            <p class="text-sm text-gray-300 leading-relaxed font-light">
+              Menggunakan iPhone 13, gimbal stabilizer 3-axis, dan wireless mic eksternal untuk ketajaman visual serta audio yang jernih.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         4. SECTION: KARYA KAMI (PORTOFOLIO VIDEO VERTIKAL 6 VIDEO PERSIS GAMBAR)
+         ======================================================== -->
+    <section id="portofolio" class="relative py-20 lg:py-28 bg-navy border-t border-navy-border/50">
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Section Header (Tengah Persis Gambar) -->
+        <div class="text-center max-w-2xl mx-auto mb-14 lg:mb-18">
+          <p class="text-xs sm:text-sm font-medium tracking-[0.25em] uppercase text-gray-400 mb-2">
+            PORTFOLIO
+          </p>
+          <h2 class="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[54px] text-white tracking-wide mb-4">
+            Karya Kami
+          </h2>
+          <p class="font-sans text-gray-300 text-sm sm:text-base leading-relaxed font-light max-w-lg mx-auto">
+            Dokumentasi dalam format video vertikal berkualitas tinggi, dibuat khusus agar momen pernikahan Anda siap tayang dan viral di Instagram Reels &amp; TikTok!
+          </p>
+        </div>
+
+        <!-- 6 Video Grid (2 Baris x 3 Kolom Persis Gambar) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+          
+          <!-- VIDEO 1: family.mp4 -->
+          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+            <video 
+              controls 
+              playsinline 
+              preload="none" 
+              class="w-full h-full object-cover rounded-2xl"
+            >
+              <source src="assets/family.mp4" type="video/mp4">
+              Browser Anda tidak mendukung video HTML5.
+            </video>
+          </div>
+
+          <!-- VIDEO 2: baroroh & guruh.mp4 -->
+          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+            <video 
+              controls 
+              playsinline 
+              preload="none" 
+              class="w-full h-full object-cover rounded-2xl"
+            >
+              <source src="assets/baroroh &amp; guruh.mp4" type="video/mp4">
+              <source src="assets/baroroh%20&%20guruh.mp4" type="video/mp4">
+              Browser Anda tidak mendukung video HTML5.
+            </video>
+          </div>
+
+          <!-- VIDEO 3: dekorasi.mp4 -->
+          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+            <video 
+              controls 
+              playsinline 
+              preload="none" 
+              class="w-full h-full object-cover rounded-2xl"
+            >
+              <source src="assets/dekorasi.mp4" type="video/mp4">
+              Browser Anda tidak mendukung video HTML5.
+            </video>
+          </div>
+
+          <!-- VIDEO 4: baroroh.mp4 -->
+          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+            <video 
+              controls 
+              playsinline 
+              preload="none" 
+              class="w-full h-full object-cover rounded-2xl"
+            >
+              <source src="assets/baroroh.mp4" type="video/mp4">
+              Browser Anda tidak mendukung video HTML5.
+            </video>
+          </div>
+
+          <!-- VIDEO 5: guruh.mp4 -->
+          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+            <video 
+              controls 
+              playsinline 
+              preload="none" 
+              class="w-full h-full object-cover rounded-2xl"
+            >
+              <source src="assets/guruh.mp4" type="video/mp4">
+              Browser Anda tidak mendukung video HTML5.
+            </video>
+          </div>
+
+          <!-- VIDEO 6: baroroh 2.mp4 -->
+          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+            <video 
+              controls 
+              playsinline 
+              preload="none" 
+              class="w-full h-full object-cover rounded-2xl"
+            >
+              <source src="assets/baroroh 2.mp4" type="video/mp4">
+              <source src="assets/baroroh%202.mp4" type="video/mp4">
+              Browser Anda tidak mendukung video HTML5.
+            </video>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. SECTION: ULASAN KLIEN KAMI (TESTIMONIALS)
+         ======================================================== -->
+    <section id="testimoni" class="relative py-20 lg:py-28 bg-[#070D1A] border-t border-navy-border/50">
+      
+      <!-- Dekorasi Pencahayaan Lembut -->
+      <div class="absolute top-0 right-1/4 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+          <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-3">
+            ✦ APA KATA MEREKA? ✦
+          </p>
+          <h2 class="font-serif italic font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-4">
+            Ulasan Klien Kami
+          </h2>
+          <div class="w-16 h-0.5 bg-gold/60 mx-auto mb-5"></div>
+          <p class="font-sans text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed font-light mb-6">
+            Kepuasan dan kebahagiaan pasangan pengantin adalah kehormatan terbesar bagi kami. Simak cerita langsung dari mereka yang telah mempercayakan momen bahagianya bersama Moment by Syl.
+          </p>
+
+          <!-- Social Proof Rating Pill -->
+          <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-navy-card border border-gold/30 text-xs sm:text-sm text-gray-200 shadow-md">
+            <div class="flex text-amber-400">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+            </div>
+            <span class="font-semibold text-white">5.0 / 5.0</span>
+            <span class="text-gray-400">• Dipercaya puluhan pasangan pengantin</span>
+          </div>
+        </div>
+
+        <!-- 3 Testimonial Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          
+          <!-- KARTU 1: Baroroh & Guruh -->
+          <div class="group relative rounded-2xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/50 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+            <!-- Tanda Petik Dekoratif -->
+            <div class="absolute top-6 right-6 text-gold/15 group-hover:text-gold/25 transition-colors font-serif text-6xl leading-none select-none pointer-events-none">
+              “
+            </div>
+
+            <div>
+              <!-- Rating Bintang -->
+              <div class="flex text-amber-400 gap-1 mb-5">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+
+              <!-- Teks Ulasan -->
+              <p class="text-sm sm:text-base text-gray-200 leading-relaxed font-light mb-8 italic">
+                "Suka banget sama hasil video reelsnya! Cepat banget jadinya, malam setelah resepsi raw files udah dikirim semua ke G-Drive, besok paginya reels pertama udah tayang. Keren banget tim Moment by Syl!"
+              </p>
+            </div>
+
+            <!-- Profil Pasangan -->
+            <div class="flex items-center gap-4 pt-5 border-t border-navy-border/60">
+              <div class="w-12 h-12 rounded-full bg-gold/20 text-gold flex items-center justify-center font-serif italic font-bold text-lg border border-gold/30 shrink-0">
+                D&amp;R
+              </div>
+              <div>
+                <h4 class="font-serif italic text-lg text-white font-medium">Baroroh &amp; Guruh</h4>
+                <p class="text-xs text-gray-400 font-light">Akad • Gedung Pertemuan Cangkol</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU 2: Sarah & Kevin -->
+          <div class="group relative rounded-2xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/50 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+            <!-- Tanda Petik Dekoratif -->
+            <div class="absolute top-6 right-6 text-gold/15 group-hover:text-gold/25 transition-colors font-serif text-6xl leading-none select-none pointer-events-none">
+              “
+            </div>
+
+            <div>
+              <!-- Rating Bintang -->
+              <div class="flex text-amber-400 gap-1 mb-5">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+
+              <!-- Teks Ulasan -->
+              <p class="text-sm sm:text-base text-gray-200 leading-relaxed font-light mb-8 italic">
+                "Nggak nyesel sama sekali pakai wedding content creator. Videonya estetik dan bener-bener candid natural, nggak kaku sama sekali. Momen-momen kecil yang kelewat fotografer utama justru terekam manis di sini."
+              </p>
+            </div>
+
+            <!-- Profil Pasangan -->
+            <div class="flex items-center gap-4 pt-5 border-t border-navy-border/60">
+              <div class="w-12 h-12 rounded-full bg-gold/20 text-gold flex items-center justify-center font-serif italic font-bold text-lg border border-gold/30 shrink-0">
+                S&amp;K
+              </div>
+              <div>
+                <h4 class="font-serif italic text-lg text-white font-medium">Sarah &amp; Kevin</h4>
+                <p class="text-xs text-gray-400 font-light">Intimate Wedding • Plataran Dharmawangsa</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU 3: Maya & Dimas -->
+          <div class="group relative rounded-2xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/50 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+            <!-- Tanda Petik Dekoratif -->
+            <div class="absolute top-6 right-6 text-gold/15 group-hover:text-gold/25 transition-colors font-serif text-6xl leading-none select-none pointer-events-none">
+              “
+            </div>
+
+            <div>
+              <!-- Rating Bintang -->
+              <div class="flex text-amber-400 gap-1 mb-5">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+
+              <!-- Teks Ulasan -->
+              <p class="text-sm sm:text-base text-gray-200 leading-relaxed font-light mb-8 italic">
+                "Timnya ramah, gercep, dan tahu banget sudut pengambilan video yang bagus buat TikTok & Reels. Temen-temen pada nanyain siapa creator-nya karena reels-nya langsung FYP! Worth it banget pokoknya!"
+              </p>
+            </div>
+
+            <!-- Profil Pasangan -->
+            <div class="flex items-center gap-4 pt-5 border-t border-navy-border/60">
+              <div class="w-12 h-12 rounded-full bg-gold/20 text-gold flex items-center justify-center font-serif italic font-bold text-lg border border-gold/30 shrink-0">
+                M&amp;D
+              </div>
+              <div>
+                <h4 class="font-serif italic text-lg text-white font-medium">Maya &amp; Dimas</h4>
+                <p class="text-xs text-gray-400 font-light">Grand Ballroom • The Tribrata Jakarta</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. SECTION: PAKET LAYANAN (PRICING TABLE 3 KOLOM)
+         ======================================================== -->
+    <section id="layanan" class="relative py-20 lg:py-28 bg-navy border-t border-navy-border/50">
+      
+      <!-- Dekorasi Pencahayaan Halus -->
+      <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+          <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-3">
+            ✦ PRICE LIST &amp; PACKAGES ✦
+          </p>
+          <h2 class="font-serif italic font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-4">
+            Paket Layanan
+          </h2>
+          <div class="w-16 h-0.5 bg-gold/60 mx-auto mb-5"></div>
+          <p class="font-sans text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed font-light">
+            Pilih paket yang paling sesuai dengan konsep dan durasi hari bahagia Anda. Semua paket sudah termasuk penyerahan seluruh file mentah (raw files) dalam 24 jam.
+          </p>
+        </div>
+
+        <!-- 3 Pricing Cards (Grid 3 Kolom di Desktop) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
+          
+          <!-- PAKET 1: BASIC -->
+          <div class="relative rounded-3xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/50 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Starter</span>
+                <span class="px-3 py-1 rounded-full bg-slate-800 text-gray-300 text-xs font-medium">3 Jam</span>
+              </div>
+              <h3 class="font-serif italic text-3xl text-white mb-2">Basic</h3>
+              <p class="text-xs text-gray-400 mb-6 font-light">Ideal untuk akad nikah atau intimate blessing ceremony.</p>
+              
+              <!-- Harga -->
+              <div class="flex items-baseline gap-1 mb-8 pb-6 border-b border-navy-border/70">
+                <span class="text-xs text-gold font-medium">Rp</span>
+                <span class="text-4xl sm:text-5xl font-bold text-white tracking-tight">250K</span>
+                <span class="text-xs text-gray-400 font-light ml-1">/ event</span>
+              </div>
+
+              <!-- Rincian Fitur -->
+              <ul class="space-y-3.5 mb-8">
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span><strong>Stand by 3 Jam</strong> (1 Crew WCC)</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>3 – 5 Real-time Instagram Story</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Unlimited Raw Video &amp; Photo via Google Drive</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>2 Video Trend TikTok Siap Tayang</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>1 Edited Reels / TikTok (Format 9:16)</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Pengiriman File Maksimal 24 Jam</span>
+                </li>
+              </ul>
+            </div>
+
+            <a 
+              href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20tertarik%20dengan%20Paket%20Basic%20(250K)" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full py-3.5 px-6 rounded-full border border-gold/60 text-gold hover:bg-gold hover:text-navy text-center text-sm font-semibold tracking-wider uppercase transition-all duration-200">
+              Pilih Paket Basic
+            </a>
+          </div>
+
+          <!-- PAKET 2: GOLD (MOST POPULAR) -->
+          <div class="relative rounded-3xl bg-navy-card/95 border-2 border-gold shadow-2xl p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 lg:-translate-y-3 z-20">
+            <!-- Shimmering Best Seller Badge -->
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-navy text-[11px] font-bold tracking-widest uppercase shadow-lg flex items-center gap-1.5">
+              <span>✦</span>
+              <span>MOST POPULAR</span>
+              <span>✦</span>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-4 mt-2">
+                <span class="text-xs uppercase tracking-widest text-gold font-semibold">Rekomendasi Utama</span>
+                <span class="px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-semibold">5 Jam</span>
+              </div>
+              <h3 class="font-serif italic text-3xl sm:text-4xl text-white mb-2">Gold</h3>
+              <p class="text-xs text-gray-300 mb-6 font-light">Pilihan favorit calon pengantin untuk akad hingga awal resepsi.</p>
+              
+              <!-- Harga -->
+              <div class="flex items-baseline gap-1 mb-8 pb-6 border-b border-navy-border/70">
+                <span class="text-xs text-gold font-medium">Rp</span>
+                <span class="text-4xl sm:text-5xl font-bold text-gold tracking-tight">400K</span>
+                <span class="text-xs text-gray-400 font-light ml-1">/ event</span>
+              </div>
+
+              <!-- Rincian Fitur -->
+              <ul class="space-y-3.5 mb-8">
+                <li class="flex items-start gap-3 text-sm text-white font-medium">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                  <span><strong>Stand by 5 Jam</strong> (1 Crew WCC)</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-200 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>8 – 10 Real-time Instagram Story</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-200 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Unlimited Raw Video &amp; Photo via Google Drive</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-200 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>3 Video Trend TikTok Siap Tayang</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-white font-medium">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                  <span>2 Edited Reels / TikToks (Format 9:16)</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gold font-medium">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Bonus 1 Video Teaser (15 Detik)</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-200 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Pengiriman File Maksimal 24 Jam</span>
+                </li>
+              </ul>
+            </div>
+
+            <a 
+              href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20tertarik%20dengan%20Paket%20Gold%20(400K)%20Most%20Popular" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full py-3.5 px-6 rounded-full bg-gold hover:bg-gold-hover text-navy text-center text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg hover:shadow-xl">
+              Pilih Paket Gold
+            </a>
+          </div>
+
+          <!-- PAKET 3: PLATINUM -->
+          <div class="relative rounded-3xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/50 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">VIP Coverage</span>
+                <span class="px-3 py-1 rounded-full bg-slate-800 text-gray-300 text-xs font-medium">Full Day</span>
+              </div>
+              <h3 class="font-serif italic text-3xl text-white mb-2">Platinum</h3>
+              <p class="text-xs text-gray-400 mb-6 font-light">Dokumentasi penuh seharian dari persiapan, akad, hingga pesta resepsi.</p>
+              
+              <!-- Harga -->
+              <div class="flex items-baseline gap-1 mb-8 pb-6 border-b border-navy-border/70">
+                <span class="text-xs text-gold font-medium">Rp</span>
+                <span class="text-4xl sm:text-5xl font-bold text-white tracking-tight">650K</span>
+                <span class="text-xs text-gray-400 font-light ml-1">/ event</span>
+              </div>
+
+              <!-- Rincian Fitur -->
+              <ul class="space-y-3.5 mb-8">
+                <li class="flex items-start gap-3 text-sm text-white font-medium">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span><strong>Full Day Coverage</strong> (2 Crew WCC)</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>15+ Real-time Instagram Story Takeover</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Unlimited Raw Video &amp; Photo via Google Drive</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>5 Video Trend TikTok Siap Tayang</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>3 – 4 Edited Reels / TikToks (Format 9:16)</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gold font-medium">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Konsultasi Konsep Konten Khusus H-7</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
+                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Pengiriman File Maksimal 24 Jam</span>
+                </li>
+              </ul>
+            </div>
+
+            <a 
+              href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20tertarik%20dengan%20Paket%20Platinum%20(650K)" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full py-3.5 px-6 rounded-full border border-gold/60 text-gold hover:bg-gold hover:text-navy text-center text-sm font-semibold tracking-wider uppercase transition-all duration-200">
+              Pilih Paket Platinum
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         7. SECTION: BOOK YOUR VISIT (KONSULTASI & RESERVASI JADWAL)
+         ======================================================== -->
+    <section id="book-visit" class="relative py-20 lg:py-28 bg-[#070D1A] border-t border-navy-border/50">
+      
+      <!-- Dekorasi Latar Lembut -->
+      <div class="absolute bottom-0 left-1/3 w-[500px] h-[300px] bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center max-w-6xl mx-auto">
+          
+          <!-- KOLOM KIRI: DESKRIPSI & 3 LANGKAH RESERVASI (Col 7) -->
+          <div class="lg:col-span-7 flex flex-col items-start text-left">
+            <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-3">
+              ✦ RESERVASI &amp; KONSULTASI ✦
+            </p>
+            <h2 class="font-serif italic font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-5">
+              Book Your Visit &amp; Schedule
+            </h2>
+            <div class="w-16 h-0.5 bg-gold/60 mb-6"></div>
+            <p class="font-sans text-gray-300 text-sm sm:text-base leading-relaxed font-light mb-8 max-w-xl">
+              Jadwal dokumentasi kami terbatas pada setiap akhir pekan agar setiap pasangan mendapatkan fokus dan dedikasi maksimal. Rencanakan dan amankan tanggal bahagiamu sekarang.
+            </p>
+
+            <!-- 3 Langkah Alur Reservasi -->
+            <div class="space-y-6 w-full max-w-lg mb-8">
+              
+              <!-- Langkah 1 -->
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-gold/15 text-gold border border-gold/30 flex items-center justify-center font-serif italic font-bold text-lg shrink-0 mt-0.5">
+                  1
+                </div>
+                <div>
+                  <h4 class="text-white font-medium text-base mb-1">Cek Ketersediaan Tanggal</h4>
+                  <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
+                    Kirimkan tanggal pernikahan dan lokasi venue untuk memastikan tim kami masih tersedia.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Langkah 2 -->
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-gold/15 text-gold border border-gold/30 flex items-center justify-center font-serif italic font-bold text-lg shrink-0 mt-0.5">
+                  2
+                </div>
+                <div>
+                  <h4 class="text-white font-medium text-base mb-1">Pilih Paket &amp; Kunci Jadwal (DP)</h4>
+                  <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
+                    Pilih paket yang Anda inginkan (Basic, Gold, atau Platinum) lalu lakukan DP untuk mengunci jadwal.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Langkah 3 -->
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-gold/15 text-gold border border-gold/30 flex items-center justify-center font-serif italic font-bold text-lg shrink-0 mt-0.5">
+                  3
+                </div>
+                <div>
+                  <h4 class="text-white font-medium text-base mb-1">Briefing Ide Konten &amp; Hari-H</h4>
+                  <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
+                    Diskusi tren video favorit H-7 dan nikmati dokumentasi instan tanpa rasa canggung di hari bahagia.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Informasi Kontak & Jam Operasional -->
+            <div class="pt-6 border-t border-navy-border/70 w-full flex flex-wrap gap-6 text-xs text-gray-400 font-light">
+              <div>
+                <span class="block text-gray-300 font-medium mb-0.5">Area Layanan:</span>
+                <span>Jabodetabek &amp; Luar Kota</span>
+              </div>
+              <div>
+                <span class="block text-gray-300 font-medium mb-0.5">Konsultasi Online:</span>
+                <span>Setiap Hari (09.00 – 21.00 WIB)</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- KOLOM KANAN: FORMULIR RESERVASI CEPAT (Col 5) -->
+          <div class="lg:col-span-5 w-full">
+            <div class="rounded-3xl bg-navy-card/95 border border-navy-border/80 shadow-2xl p-7 sm:p-9 relative">
+              
+              <div class="mb-6">
+                <h3 class="font-serif italic text-2xl text-white mb-2">Formulir Reservasi Cepat</h3>
+                <p class="text-xs text-gray-400 font-light">Isi data di bawah untuk terhubung langsung ke WhatsApp Syl.</p>
+              </div>
+
+              <!-- Form Interaktif (Tanpa Backend, Langsung Generate Pesan WA) -->
+              <form id="quick-booking-form" class="space-y-4">
+                <!-- Nama Pasangan -->
+                <div>
+                  <label for="book-name" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Nama Pasangan</label>
+                  <input 
+                    type="text" 
+                    id="book-name" 
+                    required 
+                    placeholder="Contoh: Dinda &amp; Reza"
+                    class="w-full px-4 py-3 rounded-xl bg-navy/80 border border-navy-border text-white text-sm placeholder-gray-500 focus:outline-none focus:border-gold transition-colors"
+                  >
+                </div>
+
+                <!-- Tanggal Pernikahan -->
+                <div>
+                  <label for="book-date" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Tanggal Acara</label>
+                  <input 
+                    type="date" 
+                    id="book-date" 
+                    required 
+                    class="w-full px-4 py-3 rounded-xl bg-navy/80 border border-navy-border text-white text-sm focus:outline-none focus:border-gold transition-colors [color-scheme:dark]"
+                  >
+                </div>
+
+                <!-- Lokasi / Venue -->
+                <div>
+                  <label for="book-venue" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Kota / Lokasi Venue</label>
+                  <input 
+                    type="text" 
+                    id="book-venue" 
+                    required 
+                    placeholder="Contoh: Jakarta Selatan / Menara 165"
+                    class="w-full px-4 py-3 rounded-xl bg-navy/80 border border-navy-border text-white text-sm placeholder-gray-500 focus:outline-none focus:border-gold transition-colors"
+                  >
+                </div>
+
+                <!-- Pilihan Paket -->
+                <div>
+                  <label for="book-package" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Pilihan Paket</label>
+                  <select 
+                    id="book-package" 
+                    class="w-full px-4 py-3 rounded-xl bg-navy/80 border border-navy-border text-white text-sm focus:outline-none focus:border-gold transition-colors">
+                    <option value="Paket Gold (Most Popular - 400K)">Paket Gold (Most Popular - 400K)</option>
+                    <option value="Paket Basic (Starter - 250K)">Paket Basic (Starter - 250K)</option>
+                    <option value="Paket Platinum (Full Day - 650K)">Paket Platinum (Full Day - 650K)</option>
+                    <option value="Custom / Belum Yakin (Konsultasi Dulu)">Custom / Belum Yakin (Konsultasi Dulu)</option>
+                  </select>
+                </div>
+
+                <!-- Tombol Submit Kirim ke WhatsApp -->
+                <button 
+                  type="submit" 
+                  class="w-full py-4 px-6 rounded-full bg-gold hover:bg-gold-hover text-navy text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 mt-2">
+                  <svg class="w-5 h-5 text-navy" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.082-2.193-.537-1.782-.739-2.92-2.547-3.009-2.666-.089-.118-.72-1.02-.72-1.947 0-.927.464-1.383.63-1.574.166-.191.364-.239.485-.239.122 0 .243.002.348.007.111.006.26-.042.406.31.15.362.513 1.25.558 1.341.045.092.076.2.015.32-.061.121-.092.197-.183.303-.091.106-.192.237-.274.318-.091.09-.187.188-.081.37.106.182.472.779 1.013 1.261.696.62 1.282.812 1.464.903.182.091.288.076.394-.045.106-.121.454-.53.576-.712.121-.182.242-.152.409-.091.167.061 1.06.5 1.242.591.182.091.303.136.348.212.046.076.046.439-.098.844zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.436 5.176L2 22l4.981-1.396A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+                  </svg>
+                  <span>Kirim Reservasi ke WhatsApp</span>
+                </button>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       8. FOOTER LENGKAP (BRAND, NAVIGASI, SERVICES, INFO & HAK CIPTA)
+       ======================================================== -->
+  <footer id="main-footer" class="bg-[#050914] border-t border-navy-border/70 text-gray-400 font-sans pt-16 pb-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- 4 Kolom Utama -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-navy-border/60">
+        
+        <!-- KOLOM 1: BRAND, DESKRIPSI & SOSIAL MEDIA (Col 4) -->
+        <div class="lg:col-span-4 flex flex-col items-start">
+          <a href="index.html" class="flex flex-col mb-4 focus:outline-none">
+            <span class="font-serif italic text-3xl text-white tracking-wide hover:text-gold transition-colors">
+              Moment by syl
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-gray-400 font-medium">
+              Wedding Content Creator
+            </span>
+          </a>
+          <p class="text-sm text-gray-400 leading-relaxed font-light mb-6 max-w-sm">
+            Menyajikan dokumentasi pernikahan vertikal instan, estetis, dan menangkap momen emosional natural tanpa kaku. Siap tayang di Instagram Reels &amp; TikTok dalam 24 jam.
+          </p>
+
+          <!-- Tautan Sosial Media Resmi -->
+          <div class="flex items-center gap-3">
+            <!-- Instagram -->
+            <a 
+              href="https://www.instagram.com/momentbysyl?utm_source=ig_web_button_share_sheet&vrfl=ZDNlZDc0MzIxNw==" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="w-10 h-10 rounded-full bg-navy-card border border-navy-border/80 text-gray-300 hover:text-gold hover:border-gold/60 flex items-center justify-center transition-all duration-200"
+              aria-label="Instagram Moment by Syl">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+
+            <!-- Threads -->
+            <a 
+              href="https://www.threads.com/@momentbysyl?igshid=NTc4MTIwNjQ2YQ==" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="w-10 h-10 rounded-full bg-navy-card border border-navy-border/80 text-gray-300 hover:text-gold hover:border-gold/60 flex items-center justify-center transition-all duration-200"
+              aria-label="Threads Moment by Syl">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12.186 24C5.467 24 0 18.533 0 11.814 0 5.095 5.467 0 12.186 0c6.643 0 11.967 5.258 12.128 11.879h-2.585c-.156-5.18-4.398-9.294-9.543-9.294-5.292 0-9.6 4.308-9.6 9.229 0 4.921 4.308 9.229 9.6 9.229 3.447 0 6.452-1.83 8.106-4.571l2.193 1.341C20.375 21.656 16.536 24 12.186 24zm4.845-12.083c-.027-2.67-2.187-4.802-4.845-4.802-2.673 0-4.845 2.16-4.845 4.802 0 2.643 2.172 4.803 4.845 4.803 1.258 0 2.404-.482 3.266-1.272l1.782 1.832c-1.346 1.233-3.13 1.986-5.048 1.986-4.1 0-7.43-3.31-7.43-7.349 0-4.04 3.33-7.349 7.43-7.349 4.07 0 7.377 3.263 7.428 7.32l-2.583.029z"/>
+              </svg>
+            </a>
+
+            <!-- WhatsApp (Link Valid https://wa.me/...) -->
+            <a 
+              href="https://wa.me/6285881248675" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="w-10 h-10 rounded-full bg-navy-card border border-navy-border/80 text-gray-300 hover:text-wa hover:border-wa/60 flex items-center justify-center transition-all duration-200"
+              aria-label="WhatsApp Moment by Syl">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.082-2.193-.537-1.782-.739-2.92-2.547-3.009-2.666-.089-.118-.72-1.02-.72-1.947 0-.927.464-1.383.63-1.574.166-.191.364-.239.485-.239.122 0 .243.002.348.007.111.006.26-.042.406.31.15.362.513 1.25.558 1.341.045.092.076.2.015.32-.061.121-.092.197-.183.303-.091.106-.192.237-.274.318-.091.09-.187.188-.081.37.106.182.472.779 1.013 1.261.696.62 1.282.812 1.464.903.182.091.288.076.394-.045.106-.121.454-.53.576-.712.121-.182.242-.152.409-.091.167.061 1.06.5 1.242.591.182.091.303.136.348.212.046.076.046.439-.098.844zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.436 5.176L2 22l4.981-1.396A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- KOLOM 2: QUICK LINKS (Col 3) -->
+        <div class="lg:col-span-3">
+          <h4 class="text-xs uppercase tracking-[0.2em] font-semibold text-white mb-5">
+            Quick Links
+          </h4>
+          <ul class="space-y-2.5 text-sm font-light">
+            <li>
+              <a href="index.html" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                <span>✦</span> Beranda
+              </a>
+            </li>
+            <li>
+              <a href="#layanan" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                <span>✦</span> Paket &amp; Harga
+              </a>
+            </li>
+            <li>
+              <a href="#portofolio" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                <span>✦</span> Karya Kami (Video)
+              </a>
+            </li>
+            <li>
+              <a href="#testimoni" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                <span>✦</span> Ulasan Klien
+              </a>
+            </li>
+            <li>
+              <a href="tentang-kami.html" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                <span>✦</span> Tentang Kami
+              </a>
+            </li>
+            <li>
+              <a href="kontak.html" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                <span>✦</span> Hubungi Kami
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- KOLOM 3: SERVICES & BLOG (Col 2) -->
+        <div class="lg:col-span-2">
+          <h4 class="text-xs uppercase tracking-[0.2em] font-semibold text-white mb-5">
+            Services
+          </h4>
+          <ul class="space-y-2.5 text-sm font-light">
+            <li>
+              <a href="#layanan" class="hover:text-gold transition-colors">Paket Basic</a>
+            </li>
+            <li>
+              <a href="#layanan" class="hover:text-gold transition-colors">Paket Gold (Popular)</a>
+            </li>
+            <li>
+              <a href="#layanan" class="hover:text-gold transition-colors">Paket Platinum</a>
+            </li>
+            <li>
+              <a href="blog-why-us.html" class="hover:text-gold transition-colors">Why Us?</a>
+            </li>
+            <li>
+              <a href="blog.html?category=tips-guide" class="hover:text-gold transition-colors">Tips &amp; Guide</a>
+            </li>
+            <li>
+              <a href="blog.html?category=wedding-trends" class="hover:text-gold transition-colors">Wedding Trends</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- KOLOM 4: INFO & KONSULTASI ONLINE (Col 3) -->
+        <div class="lg:col-span-3">
+          <h4 class="text-xs uppercase tracking-[0.2em] font-semibold text-white mb-5">
+            Konsultasi &amp; Info
+          </h4>
+          <ul class="space-y-3 text-sm font-light">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <span class="block text-white text-xs font-medium">Jam Konsultasi:</span>
+                <span class="text-xs text-gray-400">Setiap Hari: 09.00 – 21.00 WIB</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <div>
+                <span class="block text-white text-xs font-medium">Domisili:</span>
+                <span class="text-xs text-gray-400">Jakarta, Bogor, Depok, Tangerang, Bekasi (Jabodetabek)</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <div>
+                <span class="block text-white text-xs font-medium">Direct WhatsApp:</span>
+                <a href="https://wa.me/6285881248675" class="text-xs text-wa hover:underline">+62 858-8124-8675</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- COPYRIGHT & FOOTER BOTTOM -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-light text-gray-500">
+        <p>
+          &copy; 2026 <span class="text-gray-300 font-medium">Moment by Syl</span>. All rights reserved.
+        </p>
+
+        <div class="flex items-center gap-6">
+          <a href="#" onclick="alert('Kebijakan Privasi: Moment by Syl menghormati dan menjaga keamanan data pribadi dan dokumentasi pernikahan Anda secara penuh.'); return false;" class="hover:text-gold transition-colors">
+            Privacy Policy
+          </a>
+          <span>•</span>
+          <a href="#" onclick="alert('Syarat & Ketentuan: Pembayaran DP mengunci tanggal acara. Pelunasan dilakukan H-7 acara.'); return false;" class="hover:text-gold transition-colors">
+            Terms of Service
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       KOMPONEN GLOBAL: BACK TO TOP BUTTON
+       ======================================================== -->
+  <button 
+    id="back-to-top" 
+    type="button" 
+    class="fixed bottom-24 right-6 z-40 w-11 h-11 rounded-full bg-navy-card/90 backdrop-blur-md border border-navy-border text-gray-300 hover:text-gold hover:border-gold/60 flex items-center justify-center shadow-xl opacity-0 invisible translate-y-3 transition-all duration-300 focus:outline-none"
+    aria-label="Kembali ke atas">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+    </svg>
+  </button>
+
+  <!-- ========================================================
+       FLOATING WHATSAPP BUTTON (Pojok Kanan Bawah Persis Gambar)
+       ======================================================== -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <a 
+      href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20ingin%20konsultasi%20jadwal%20Wedding%20Content%20Creator" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      class="w-14 h-14 rounded-full bg-wa hover:bg-wa-hover text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 group"
+      aria-label="Chat WhatsApp Syl">
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.082-2.193-.537-1.782-.739-2.92-2.547-3.009-2.666-.089-.118-.72-1.02-.72-1.947 0-.927.464-1.383.63-1.574.166-.191.364-.239.485-.239.122 0 .243.002.348.007.111.006.26-.042.406.31.15.362.513 1.25.558 1.341.045.092.076.2.015.32-.061.121-.092.197-.183.303-.091.106-.192.237-.274.318-.091.09-.187.188-.081.37.106.182.472.779 1.013 1.261.696.62 1.282.812 1.464.903.182.091.288.076.394-.045.106-.121.454-.53.576-.712.121-.182.242-.152.409-.091.167.061 1.06.5 1.242.591.182.091.303.136.348.212.046.076.046.439-.098.844zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.436 5.176L2 22l4.981-1.396A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Vanilla JS Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>

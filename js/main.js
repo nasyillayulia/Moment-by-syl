@@ -101,35 +101,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 7. HERO VIDEO BERSUARA PERMANEN & OPTIMASI AUDIO LOOP
+  // 7. HERO VIDEO & PORTFOLIO AUDIO COORDINATION (NO AUDIO OVERLAP)
   const heroVideo = document.getElementById('hero-video');
   const portfolioVideos = document.querySelectorAll('#portofolio video');
   
-  if (heroVideo) {
-    let audioUnlocked = false;
+  // Helper: Cek apakah ada salah satu video portofolio yang sedang diputar
+  const isAnyPortfolioPlaying = () => {
+    return Array.from(portfolioVideos).some(v => !v.paused && !v.ended && v.currentTime > 0);
+  };
 
-    // Fungsi untuk mengaktifkan audio secara permanen
-    const activateAudio = () => {
+  let audioUnlocked = false;
+
+  if (heroVideo) {
+    // Fungsi untuk mengaktifkan audio hero video secara aman
+    const activateHeroAudio = () => {
+      // Jika salah satu video portofolio sedang diputar, jangan bunyikan hero video
+      if (isAnyPortfolioPlaying()) {
+        audioUnlocked = true;
+        heroVideo.muted = true;
+        return;
+      }
+
       heroVideo.muted = false;
       heroVideo.volume = 1.0;
       const playPromise = heroVideo.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
           audioUnlocked = true;
-          // Lepas listener HANYA jika audio sudah benar-benar berhasil diputar bersuara
           validGestures.forEach(evt => {
-            document.removeEventListener(evt, activateAudio, true);
+            document.removeEventListener(evt, activateHeroAudio, true);
           });
         }).catch(() => {
-          // Jika browser masih memblokir, biarkan listener tetap aktif untuk klik berikutnya
+          // Jika browser masih memblokir, biarkan listener tetap aktif
         });
       }
     };
 
-    // Daftar gestur pengguna yang SAH di browser (Scroll BUKAN gestur sah dan dilarang browser)
+    // Gestur pengguna yang sah di browser (klik, tap, keydown)
     const validGestures = ['pointerdown', 'click', 'touchstart', 'keydown'];
 
-    // 1. Coba putar audio langsung di awal
+    // 1. Coba putar audio hero langsung di awal (jika diizinkan browser)
     heroVideo.muted = false;
     heroVideo.volume = 1.0;
     const initialPlay = heroVideo.play();
@@ -138,40 +149,77 @@ document.addEventListener('DOMContentLoaded', () => {
       initialPlay.then(() => {
         audioUnlocked = true;
       }).catch(() => {
-        // Jika kebijakan browser (Chrome/Edge/Safari Autoplay Policy) memblokir audio di awal,
-        // jalankan visual video terlebih dahulu (muted) agar visual tidak macet/blank...
+        // Jika kebijakan browser memblokir audio otomatis, putar muted dulu
         heroVideo.muted = true;
         heroVideo.play().catch(() => {});
 
-        // ...dan pasang listener gestur nyata (klik/tap) agar audio langsung aktif permanen saat interaksi pertama
+        // Tunggu interaksi pertama pengguna untuk membuka audio
         validGestures.forEach(evt => {
-          document.addEventListener(evt, activateAudio, { capture: true });
+          document.addEventListener(evt, activateHeroAudio, { capture: true });
         });
       });
     }
 
-    // Pastikan saat video me-loop kembali ke detik 0 (setiap 26 detik), suara tetap aktif dan tidak putus
+    // Pastikan saat video hero me-loop ke detik 0, suara tetap aktif HANYA JIKA portofolio tidak sedang diputar
     heroVideo.addEventListener('timeupdate', () => {
-      if (audioUnlocked && heroVideo.muted) {
-        heroVideo.muted = false;
+      if (audioUnlocked) {
+        if (isAnyPortfolioPlaying()) {
+          if (!heroVideo.muted) heroVideo.muted = true;
+        } else {
+          if (heroVideo.muted) heroVideo.muted = false;
+        }
       }
     });
 
     heroVideo.addEventListener('ended', () => {
       heroVideo.currentTime = 0;
-      if (audioUnlocked) heroVideo.muted = false;
+      if (audioUnlocked && !isAnyPortfolioPlaying()) {
+        heroVideo.muted = false;
+      } else {
+        heroVideo.muted = true;
+      }
       heroVideo.play().catch(() => {});
     });
   }
 
-  // Auto-pause video portofolio jika video portofolio lain diputar
+  // KOORDINASI AUDIO PORTOFOLIO:
+  // 1. Saat video portofolio di-play:
+  //    - Hentikan video portofolio lain
+  //    - Mute suara hero video seketika agar audio TIDAK BERTABRAKAN
+  // 2. Saat video portofolio di-pause atau selesai (ended):
+  //    - Jika tidak ada video portofolio lain yang berputar, kembalikan suara hero video
   portfolioVideos.forEach(video => {
+    // Saat video portofolio mulai diputar
     video.addEventListener('play', () => {
+      // Pause video portofolio lain yang sedang aktif
       portfolioVideos.forEach(otherVideo => {
         if (otherVideo !== video && !otherVideo.paused) {
           otherVideo.pause();
         }
       });
+
+      // Mute suara video hero seketika agar suara tidak bertabrakan
+      if (heroVideo) {
+        heroVideo.muted = true;
+      }
+    });
+
+    // Saat video portofolio di-pause
+    video.addEventListener('pause', () => {
+      setTimeout(() => {
+        if (!isAnyPortfolioPlaying() && audioUnlocked && heroVideo) {
+          heroVideo.muted = false;
+        }
+      }, 100);
+    });
+
+    // Saat video portofolio selesai ditonton sampai habis
+    video.addEventListener('ended', () => {
+      setTimeout(() => {
+        if (!isAnyPortfolioPlaying() && audioUnlocked && heroVideo) {
+          heroVideo.muted = false;
+        }
+      }, 100);
     });
   });
 

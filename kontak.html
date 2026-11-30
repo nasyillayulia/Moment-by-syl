@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak — Moment by Syl | Wedding Content Creator</title>
+  <meta name="description" content="Hubungi Moment by Syl via WhatsApp, Instagram, atau Threads. Konsultasi gratis dan amankan tanggal pernikahanmu sekarang.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B1325',
+              dark: '#070C18',
+              card: '#121D36',
+              border: '#1E2B48',
+            },
+            gold: {
+              DEFAULT: '#CAA05B',
+              hover: '#B88F4A',
+              light: '#E5C992',
+            },
+            wa: {
+              DEFAULT: '#25D366',
+              hover: '#20BA5A',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+
+    /* Animasi fade-up */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.65s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+
+    /* Card hover glow */
+    .contact-card:hover { box-shadow: 0 0 32px 0 rgba(202,160,91,.13); }
+
+    /* Gradient animated border */
+    .grad-border {
+      background: linear-gradient(135deg, #CAA05B22, #CAA05B08, #CAA05B22);
+      border: 1px solid rgba(202,160,91,.30);
+    }
+  </style>
+</head>
+<body class="bg-navy text-white font-sans antialiased selection:bg-gold/30 selection:text-white min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ========================================================
+       1. HEADER & NAVIGATION BAR
+       ======================================================== -->
+  <header id="main-header" class="sticky top-0 z-50 w-full transition-all duration-300 bg-navy/95 backdrop-blur-md border-b border-navy-border/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 md:h-24 transition-all duration-300" id="navbar-container">
+
+        <!-- BRAND LOGO -->
+        <a href="index.html" class="flex items-center focus:outline-none">
+          <span class="font-serif italic text-2xl sm:text-3xl text-white tracking-wide hover:text-gold transition-colors duration-200">
+            Moment by syl
+          </span>
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="hidden md:flex items-center space-x-6 lg:space-x-8" aria-label="Navigasi Utama">
+          <a href="index.html" class="text-sm lg:text-base font-normal text-gray-300 hover:text-gold transition-colors">Beranda</a>
+          <a href="tentang-kami.html" class="text-sm lg:text-base font-normal text-gray-300 hover:text-gold transition-colors">Tentang Kami</a>
+          <a href="blog.html" class="text-sm lg:text-base font-normal text-gray-300 hover:text-gold transition-colors">Blog</a>
+          <a href="index.html#layanan" class="text-sm lg:text-base font-normal text-gray-300 hover:text-gold transition-colors">Layanan</a>
+          <a href="kontak.html" class="text-sm lg:text-base font-medium text-gold transition-colors">Kontak</a>
+          <a
+            href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20ingin%20booking%20jadwal%20Wedding%20Content%20Creator"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-block px-6 py-2.5 rounded bg-gold hover:bg-gold-hover text-white text-xs lg:text-sm font-semibold tracking-wider uppercase shadow transition-all duration-200 transform hover:-translate-y-0.5">
+            BOOK NOW
+          </a>
+        </nav>
+
+        <!-- MOBILE HAMBURGER -->
+        <div class="flex md:hidden items-center">
+          <button id="mobile-menu-btn" type="button"
+            class="p-2 rounded-lg text-white hover:text-gold hover:bg-navy-card focus:outline-none transition-colors"
+            aria-label="Buka Menu" aria-expanded="false">
+            <svg id="hamburger-icon" class="w-7 h-7 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-navy-border/60 bg-navy/98 backdrop-blur-lg px-4 pt-4 pb-6 space-y-2">
+      <a href="index.html" class="block px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors">Beranda</a>
+      <a href="tentang-kami.html" class="block px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors">Tentang Kami</a>
+      <a href="blog.html" class="block px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors">Blog</a>
+      <a href="index.html#layanan" class="block px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors">Layanan</a>
+      <a href="kontak.html" class="block px-4 py-3 rounded-lg text-base font-medium text-gold bg-gold/5">Kontak</a>
+      <div class="pt-4 mt-2 border-t border-navy-border/60">
+        <a href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20ingin%20booking%20jadwal"
+          target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center w-full py-3 px-4 rounded bg-gold text-white text-sm font-semibold tracking-wider uppercase shadow">
+          BOOK NOW
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ========================================================
+         HEADER SECTION — KONTAK
+         ======================================================== -->
+    <section class="pt-14 sm:pt-20 pb-16 sm:pb-20 bg-gradient-to-b from-navy-dark via-navy to-navy relative overflow-hidden border-b border-navy-border/50">
+
+      <!-- Dekorasi blur -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <!-- Breadcrumb -->
+        <nav class="flex items-center justify-center text-xs text-gray-400 mb-7 gap-2" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-gold transition-colors flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            Beranda
+          </a>
+          <span>/</span>
+          <span class="text-gold font-medium">Kontak</span>
+        </nav>
+
+        <!-- Heading -->
+        <div class="text-center mb-14 fade-up">
+          <span class="inline-block text-xs uppercase tracking-[0.25em] font-semibold text-gold mb-3">✦ Hubungi Kami ✦</span>
+          <h1 class="font-serif italic text-4xl sm:text-5xl md:text-6xl text-white tracking-tight mb-4">Kontak &amp; Follow</h1>
+          <p class="max-w-xl mx-auto text-sm sm:text-base text-gray-400 font-light leading-relaxed">
+            Siap merekam momen terbaik hidupmu. Yuk ngobrol langsung — kami ramah &amp; responsif!
+          </p>
+        </div>
+
+        <!-- ===== GRID 3 KARTU SOSIAL MEDIA ===== -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+          <!-- ── WHATSAPP ── -->
+          <div class="contact-card grad-border rounded-3xl p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 fade-up delay-1">
+            <!-- Icon -->
+            <div class="w-16 h-16 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/30 flex items-center justify-center mb-5 shadow-lg">
+              <svg class="w-8 h-8 fill-[#25D366]" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.082-2.193-.537-1.782-.739-2.92-2.547-3.009-2.666-.089-.118-.72-1.02-.72-1.947 0-.927.464-1.383.63-1.574.166-.191.364-.239.485-.239.122 0 .243.002.348.007.111.006.26-.042.406.31.15.362.513 1.25.558 1.341.045.092.076.2.015.32-.061.121-.092.197-.183.303-.091.106-.192.237-.274.318-.091.09-.187.188-.081.37.106.182.472.779 1.013 1.261.696.62 1.282.812 1.464.903.182.091.288.076.394-.045.106-.121.454-.53.576-.712.121-.182.242-.152.409-.091.167.061 1.06.5 1.242.591.182.091.303.136.348.212.046.076.046.439-.098.844zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.436 5.176L2 22l4.981-1.396A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+              </svg>
+            </div>
+
+            <span class="text-[11px] uppercase tracking-[0.2em] text-[#25D366]/80 font-semibold mb-1">WhatsApp</span>
+            <h2 class="font-serif italic text-2xl text-white mb-1">Chat Langsung</h2>
+            <p class="text-xs text-gray-400 font-light mb-1">+62 858-8124-8675</p>
+            <p class="text-xs text-gray-500 mb-6">Respons cepat · Setiap Hari 09.00–21.00 WIB</p>
+
+            <a
+              href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20ingin%20konsultasi%20jadwal%20pernikahan"
+              target="_blank" rel="noopener noreferrer"
+              class="w-full py-3 rounded-full bg-[#25D366] hover:bg-[#20BA5A] text-white text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.082-2.193-.537-1.782-.739-2.92-2.547-3.009-2.666-.089-.118-.72-1.02-.72-1.947 0-.927.464-1.383.63-1.574.166-.191.364-.239.485-.239.122 0 .243.002.348.007.111.006.26-.042.406.31.15.362.513 1.25.558 1.341.045.092.076.2.015.32-.061.121-.092.197-.183.303-.091.106-.192.237-.274.318-.091.09-.187.188-.081.37.106.182.472.779 1.013 1.261.696.62 1.282.812 1.464.903.182.091.288.076.394-.045.106-.121.454-.53.576-.712.121-.182.242-.152.409-.091.167.061 1.06.5 1.242.591.182.091.303.136.348.212.046.076.046.439-.098.844zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.436 5.176L2 22l4.981-1.396A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+              </svg>
+              Chat WhatsApp
+            </a>
+          </div>
+
+          <!-- ── INSTAGRAM ── -->
+          <div class="contact-card grad-border rounded-3xl p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 fade-up delay-2">
+            <!-- Icon gradient Instagram -->
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 shadow-lg" style="background: linear-gradient(135deg,#f9ce3488,#ee217088,#9b2ef488); border: 1px solid rgba(238,33,112,.3);">
+              <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </div>
+
+            <span class="text-[11px] uppercase tracking-[0.2em] font-semibold mb-1" style="color:#ee2170cc">Instagram</span>
+            <h2 class="font-serif italic text-2xl text-white mb-1">Follow Kami</h2>
+            <p class="text-xs text-gray-400 font-light mb-1">@momentbysyl</p>
+            <p class="text-xs text-gray-500 mb-6">Behind the scenes · Tips wedding · Portofolio terbaru</p>
+
+            <a
+              href="https://www.instagram.com/momentbysyl"
+              target="_blank" rel="noopener noreferrer"
+              class="w-full py-3 rounded-full text-white text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg flex items-center justify-center gap-2"
+              style="background: linear-gradient(135deg,#f9ce34,#ee2170,#9b2ef4);">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+              Buka Instagram
+            </a>
+          </div>
+
+          <!-- ── THREADS ── -->
+          <div class="contact-card grad-border rounded-3xl p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 fade-up delay-3">
+            <!-- Icon Threads -->
+            <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-5 shadow-lg">
+              <svg class="w-8 h-8 fill-white" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+                <path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.741C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.206 17.11 97.015 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.19 0h-.38C68.956.196 47.388 9.643 32.874 28.08 19.876 44.479 13.449 67.617 13.228 96v.027c.221 28.38 6.648 51.517 19.646 67.919C47.389 182.357 68.957 191.804 96.81 192h.38c24.783-.172 42.123-6.67 56.5-21.012 18.963-18.929 18.392-42.717 12.147-57.316-4.515-10.52-13.098-19.07-24.3-24.684Zm-42.062 51.676c-10.42.57-21.258-4.095-27.105-11.816-3.498-4.618-5.067-9.773-4.717-15.133.615-9.49 7.33-16.962 19.153-20.957 4.258-1.388 8.826-2.09 13.59-2.09 3.826 0 7.521.37 11.038 1.097.638 15.864-2.831 27.483-11.959 48.9Z"/>
+              </svg>
+            </div>
+
+            <span class="text-[11px] uppercase tracking-[0.2em] text-gray-300/70 font-semibold mb-1">Threads</span>
+            <h2 class="font-serif italic text-2xl text-white mb-1">Ikuti Obrolan</h2>
+            <p class="text-xs text-gray-400 font-light mb-1">@momentbysyl</p>
+            <p class="text-xs text-gray-500 mb-6">Cerita &amp; obrolan sehari-hari tentang wedding</p>
+
+            <a
+              href="https://www.threads.net/@momentbysyl"
+              target="_blank" rel="noopener noreferrer"
+              class="w-full py-3 rounded-full bg-white hover:bg-gray-100 text-black text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 fill-black" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+                <path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.741C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.206 17.11 97.015 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.19 0h-.38C68.956.196 47.388 9.643 32.874 28.08 19.876 44.479 13.449 67.617 13.228 96v.027c.221 28.38 6.648 51.517 19.646 67.919C47.389 182.357 68.957 191.804 96.81 192h.38c24.783-.172 42.123-6.67 56.5-21.012 18.963-18.929 18.392-42.717 12.147-57.316-4.515-10.52-13.098-19.07-24.3-24.684Zm-42.062 51.676c-10.42.57-21.258-4.095-27.105-11.816-3.498-4.618-5.067-9.773-4.717-15.133.615-9.49 7.33-16.962 19.153-20.957 4.258-1.388 8.826-2.09 13.59-2.09 3.826 0 7.521.37 11.038 1.097.638 15.864-2.831 27.483-11.959 48.9Z"/>
+              </svg>
+              Buka Threads
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Info Jam Operasional -->
+        <div class="mt-12 text-center fade-up">
+          <div class="inline-flex flex-wrap items-center justify-center gap-6 px-8 py-4 rounded-2xl bg-navy-card/60 border border-navy-border/60 text-sm text-gray-400">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Jam Respons: <strong class="text-gray-200">09.00 – 21.00 WIB</strong></span>
+            </span>
+            <span class="w-px h-4 bg-navy-border hidden sm:block"></span>
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>Area: <strong class="text-gray-200">Surakarta &amp; Sekitarnya</strong></span>
+            </span>
+            <span class="w-px h-4 bg-navy-border hidden sm:block"></span>
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+              </svg>
+              <span>Konsultasi: <strong class="text-gray-200">Gratis &amp; Tanpa Syarat</strong></span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="bg-[#050914] border-t border-navy-border/70 text-gray-400 font-sans pt-14 pb-10 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 text-xs">
+        <a href="index.html" class="font-serif italic text-2xl text-white hover:text-gold transition-colors">Moment by syl</a>
+        <p class="text-center text-gray-500">&copy; 2026 Moment by Syl. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://www.instagram.com/momentbysyl" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors" aria-label="Instagram">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+          <a href="https://www.threads.net/@momentbysyl" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors" aria-label="Threads">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 192 192">
+              <path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.741C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.206 17.11 97.015 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.19 0h-.38C68.956.196 47.388 9.643 32.874 28.08 19.876 44.479 13.449 67.617 13.228 96v.027c.221 28.38 6.648 51.517 19.646 67.919C47.389 182.357 68.957 191.804 96.81 192h.38c24.783-.172 42.123-6.67 56.5-21.012 18.963-18.929 18.392-42.717 12.147-57.316-4.515-10.52-13.098-19.07-24.3-24.684Zm-42.062 51.676c-10.42.57-21.258-4.095-27.105-11.816-3.498-4.618-5.067-9.773-4.717-15.133.615-9.49 7.33-16.962 19.153-20.957 4.258-1.388 8.826-2.09 13.59-2.09 3.826 0 7.521.37 11.038 1.097.638 15.864-2.831 27.483-11.959 48.9Z"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/6285881248675" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors" aria-label="WhatsApp">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.082-2.193-.537-1.782-.739-2.92-2.547-3.009-2.666-.089-.118-.72-1.02-.72-1.947 0-.927.464-1.383.63-1.574.166-.191.364-.239.485-.239.122 0 .243.002.348.007.111.006.26-.042.406.31.15.362.513 1.25.558 1.341.045.092.076.2.015.32-.061.121-.092.197-.183.303-.091.106-.192.237-.274.318-.091.09-.187.188-.081.37.106.182.472.779 1.013 1.261.696.62 1.282.812 1.464.903.182.091.288.076.394-.045.106-.121.454-.53.576-.712.121-.182.242-.152.409-.091.167.061 1.06.5 1.242.591.182.091.303.136.348.212.046.076.046.439-.098.844zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.436 5.176L2 22l4.981-1.396A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WA BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <a
+      href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20ingin%20konsultasi%20layanan%20Wedding%20Content%20Creator"
+      target="_blank" rel="noopener noreferrer"
+      class="w-14 h-14 rounded-full bg-wa hover:bg-wa-hover text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300"
+      aria-label="Chat WhatsApp Syl">
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.082-2.193-.537-1.782-.739-2.92-2.547-3.009-2.666-.089-.118-.72-1.02-.72-1.947 0-.927.464-1.383.63-1.574.166-.191.364-.239.485-.239.122 0 .243.002.348.007.111.006.26-.042.406.31.15.362.513 1.25.558 1.341.045.092.076.2.015.32-.061.121-.092.197-.183.303-.091.106-.192.237-.274.318-.091.09-.187.188-.081.37.106.182.472.779 1.013 1.261.696.62 1.282.812 1.464.903.182.091.288.076.394-.045.106-.121.454-.53.576-.712.121-.182.242-.152.409-.091.167.061 1.06.5 1.242.591.182.091.303.136.348.212.046.076.046.439-.098.844zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.436 5.176L2 22l4.981-1.396A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Mobile menu toggle
+    var mBtn = document.getElementById('mobile-menu-btn');
+    var mMenu = document.getElementById('mobile-menu');
+    var hIcon = document.getElementById('hamburger-icon');
+    var cIcon = document.getElementById('close-icon');
+    if (mBtn) {
+      mBtn.addEventListener('click', function () {
+        var open = mMenu.classList.toggle('hidden');
+        hIcon.classList.toggle('hidden');
+        cIcon.classList.toggle('hidden');
+        mBtn.setAttribute('aria-expanded', !open);
+      });
+    }
+  </script>
+</body>
+</html>

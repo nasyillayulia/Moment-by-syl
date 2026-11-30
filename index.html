@@ -77,38 +77,10 @@
             Tentang Kami
           </a>
 
-          <!-- Menu Blog dengan Dropdown -->
-          <div class="relative group" id="blog-dropdown-wrapper">
-            <button 
-              id="blog-dropdown-btn" 
-              type="button" 
-              class="flex items-center gap-1.5 text-sm lg:text-base font-normal text-gray-200 hover:text-gold transition-colors focus:outline-none"
-              aria-expanded="false" 
-              aria-haspopup="true">
-              <span>Blog</span>
-              <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            <!-- Dropdown Menu Box -->
-            <div 
-              id="blog-dropdown-menu"
-              class="absolute left-0 mt-2 w-52 rounded-lg bg-navy-card/95 backdrop-blur-md shadow-2xl border border-navy-border py-2 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
-              <a href="blog-why-us.html" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
-                ✦ Why Us?
-              </a>
-              <a href="blog.html?category=tips-guide" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
-                ✦ Tips &amp; Guide
-              </a>
-              <a href="blog.html?category=wedding-trends" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
-                ✦ Wedding Trends
-              </a>
-              <a href="blog.html?category=inspiration" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
-                ✦ Inspiration
-              </a>
-            </div>
-          </div>
+          <!-- Menu Blog (Link Langsung) -->
+          <a href="blog.html" class="text-sm lg:text-base font-normal text-gray-200 hover:text-gold transition-colors">
+            Blog
+          </a>
 
           <!-- Menu Layanan -->
           <a href="#layanan" class="text-sm lg:text-base font-normal text-gray-200 hover:text-gold transition-colors">
@@ -163,24 +135,9 @@
         Tentang Kami
       </a>
 
-      <div>
-        <button 
-          id="mobile-blog-btn" 
-          type="button" 
-          class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors focus:outline-none">
-          <span>Blog</span>
-          <svg id="mobile-blog-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-
-        <div id="mobile-blog-sublinks" class="hidden pl-6 pr-2 py-2 space-y-1 bg-navy-card/40 rounded-lg mt-1">
-          <a href="blog-why-us.html" class="block py-2 text-sm text-gray-300 hover:text-white">✦ Why Us?</a>
-          <a href="blog.html?category=tips-guide" class="block py-2 text-sm text-gray-300 hover:text-white">✦ Tips &amp; Guide</a>
-          <a href="blog.html?category=wedding-trends" class="block py-2 text-sm text-gray-300 hover:text-white">✦ Wedding Trends</a>
-          <a href="blog.html?category=inspiration" class="block py-2 text-sm text-gray-300 hover:text-white">✦ Inspiration</a>
-        </div>
-      </div>
+      <a href="blog.html" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors">
+        Blog
+      </a>
 
       <a href="#layanan" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-navy-card/60 transition-colors">
         Layanan
@@ -220,6 +177,7 @@
           class="w-full h-full object-cover object-center pointer-events-none transform-gpu will-change-transform"
           autoplay 
           loop 
+          muted
           playsinline
           poster="assets/home.png"
           preload="auto"
@@ -276,6 +234,24 @@
           </a>
         </div>
 
+      </div>
+
+      <!-- TOMBOL KONTROL SUARA HERO (Wajib Ada untuk Kompatibilitas Browser saat Deploy) -->
+      <div class="absolute bottom-6 right-6 z-20">
+        <button 
+          id="hero-sound-toggle"
+          type="button"
+          class="group px-4 py-2 rounded-full bg-navy/85 hover:bg-navy backdrop-blur-md border border-gold/50 hover:border-gold text-gold text-xs flex items-center gap-2.5 shadow-2xl transition-all duration-300 hover:scale-105 focus:outline-none cursor-pointer"
+          aria-label="Aktifkan / Matikan Suara Video">
+          <span class="w-2 h-2 rounded-full bg-gold animate-ping" id="sound-ping"></span>
+          <svg id="hero-sound-icon-muted" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+          <svg id="hero-sound-icon-unmuted" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <span id="hero-sound-label" class="text-[11px] uppercase tracking-wider font-semibold">Aktifkan Suara</span>
+        </button>
       </div>
 
     </section>
@@ -396,15 +372,16 @@
           </p>
         </div>
 
-        <!-- 6 Video Grid (2 Baris x 3 Kolom Persis Gambar) -->
+        <!-- 6 Video Grid (2 Baris x 3 Kolom Persis Gambar dengan Poster Thumbnail Jernih) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
           
           <!-- VIDEO 1: family.mp4 -->
-          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+          <div class="relative rounded-2xl overflow-hidden bg-navy-card border border-slate-700/50 shadow-2xl aspect-[9/16] group">
             <video 
               controls 
               playsinline 
               preload="none" 
+              poster="assets/thumb-family.jpg"
               class="w-full h-full object-cover rounded-2xl"
             >
               <source src="assets/family.mp4" type="video/mp4">
@@ -413,11 +390,12 @@
           </div>
 
           <!-- VIDEO 2: baroroh & guruh.mp4 -->
-          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+          <div class="relative rounded-2xl overflow-hidden bg-navy-card border border-slate-700/50 shadow-2xl aspect-[9/16] group">
             <video 
               controls 
               playsinline 
               preload="none" 
+              poster="assets/thumb-baroroh-and-guruh.jpg"
               class="w-full h-full object-cover rounded-2xl"
             >
               <source src="assets/baroroh &amp; guruh.mp4" type="video/mp4">
@@ -427,11 +405,12 @@
           </div>
 
           <!-- VIDEO 3: dekorasi.mp4 -->
-          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+          <div class="relative rounded-2xl overflow-hidden bg-navy-card border border-slate-700/50 shadow-2xl aspect-[9/16] group">
             <video 
               controls 
               playsinline 
               preload="none" 
+              poster="assets/thumb-dekorasi.jpg"
               class="w-full h-full object-cover rounded-2xl"
             >
               <source src="assets/dekorasi.mp4" type="video/mp4">
@@ -440,11 +419,12 @@
           </div>
 
           <!-- VIDEO 4: baroroh.mp4 -->
-          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+          <div class="relative rounded-2xl overflow-hidden bg-navy-card border border-slate-700/50 shadow-2xl aspect-[9/16] group">
             <video 
               controls 
               playsinline 
               preload="none" 
+              poster="assets/thumb-baroroh.jpg"
               class="w-full h-full object-cover rounded-2xl"
             >
               <source src="assets/baroroh.mp4" type="video/mp4">
@@ -453,11 +433,12 @@
           </div>
 
           <!-- VIDEO 5: guruh.mp4 -->
-          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+          <div class="relative rounded-2xl overflow-hidden bg-navy-card border border-slate-700/50 shadow-2xl aspect-[9/16] group">
             <video 
               controls 
               playsinline 
               preload="none" 
+              poster="assets/thumb-guruh.jpg"
               class="w-full h-full object-cover rounded-2xl"
             >
               <source src="assets/guruh.mp4" type="video/mp4">
@@ -466,11 +447,12 @@
           </div>
 
           <!-- VIDEO 6: baroroh 2.mp4 -->
-          <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-700/50 shadow-2xl aspect-[9/16] group">
+          <div class="relative rounded-2xl overflow-hidden bg-navy-card border border-slate-700/50 shadow-2xl aspect-[9/16] group">
             <video 
               controls 
               playsinline 
               preload="none" 
+              poster="assets/thumb-baroroh-2.jpg"
               class="w-full h-full object-cover rounded-2xl"
             >
               <source src="assets/baroroh 2.mp4" type="video/mp4">
@@ -645,32 +627,122 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+        <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
           <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-3">
-            ✦ PRICE LIST &amp; PACKAGES ✦
+            PRICE LIST &amp; PACKAGES
           </p>
           <h2 class="font-serif italic font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-4">
             Paket Layanan
           </h2>
           <div class="w-16 h-0.5 bg-gold/60 mx-auto mb-5"></div>
           <p class="font-sans text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed font-light">
-            Pilih paket yang paling sesuai dengan konsep dan durasi hari bahagia Anda. Semua paket sudah termasuk penyerahan seluruh file mentah (raw files) dalam 24 jam.
+            Pilih paket yang paling sesuai dengan konsep adat dan durasi hari bahagia Anda. Semua paket sudah termasuk penyerahan seluruh file mentah (raw files) dalam 24 jam.
           </p>
+        </div>
+
+        <!-- REKOMENDASI PAKET SESUAI GAYA ADAT & ESTIMASI DURASI -->
+        <div class="max-w-5xl mx-auto mb-12 lg:mb-16">
+          <div class="rounded-3xl bg-navy-card/90 border border-gold/40 p-6 sm:p-8 backdrop-blur-md shadow-2xl relative overflow-hidden">
+            <!-- Ambient Glow Decor -->
+            <div class="absolute -right-20 -top-20 w-72 h-72 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-navy-border/70">
+                <div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-wider mb-2">
+                    PANDUAN REKOMENDASI PAKET SESUAI ADAT
+                  </div>
+                  <h3 class="font-serif italic text-2xl sm:text-3xl text-white">Rekomendasi Paket Sesuai Akad &amp; Tradisi Adat</h3>
+                  <p class="text-xs sm:text-sm text-gray-300 font-light mt-1">
+                    Setiap prosesi adat memiliki durasi unik. Klik gaya adat pernikahan Anda di bawah untuk melihat rekomendasi paket dan estimasi prosesi terbaik:
+                  </p>
+                </div>
+              </div>
+
+              <!-- PILIHAN TAB ADAT -->
+              <div class="flex flex-wrap gap-2.5 sm:gap-3 mb-6" id="adat-recom-tabs">
+                <button type="button" data-target-adat="jawa" class="adat-tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-200 bg-gold text-navy font-semibold border-gold shadow-md">
+                  Adat Jawa (6–9 Jam)
+                </button>
+                <button type="button" data-target-adat="sunda" class="adat-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-navy-border bg-navy/70 text-gray-300 hover:text-white hover:border-gold/50 transition-all duration-200">
+                  Adat Sunda (5–8 Jam)
+                </button>
+                <button type="button" data-target-adat="minang" class="adat-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-navy-border bg-navy/70 text-gray-300 hover:text-white hover:border-gold/50 transition-all duration-200">
+                  Adat Minang (6–9 Jam)
+                </button>
+                <button type="button" data-target-adat="modern" class="adat-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-navy-border bg-navy/70 text-gray-300 hover:text-white hover:border-gold/50 transition-all duration-200">
+                  Modern / Intimate (3–5 Jam)
+                </button>
+                <button type="button" data-target-adat="batak" class="adat-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-navy-border bg-navy/70 text-gray-300 hover:text-white hover:border-gold/50 transition-all duration-200">
+                  Adat Batak &amp; Lainnya (7–10 Jam)
+                </button>
+              </div>
+
+              <!-- KOTAK DETAIL REKOMENDASI ADAT TERPILIH -->
+              <div id="recom-info-box" class="rounded-2xl bg-navy/90 border border-gold/30 p-5 sm:p-6 transition-all duration-300 shadow-inner">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                  <div class="space-y-3 max-w-2xl">
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span id="recom-badge-duration" class="px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-semibold">
+                        Estimasi Durasi: 6 – 9 Jam
+                      </span>
+                      <span id="recom-badge-package" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold">
+                        Rekomendasi: Paket Platinum (Full Day)
+                      </span>
+                    </div>
+                    <h4 id="recom-title" class="text-lg sm:text-xl font-medium text-white">
+                      Adat Jawa (Solo / Yogyakarta)
+                    </h4>
+                    <p id="recom-desc" class="text-xs sm:text-sm text-gray-300 leading-relaxed font-light">
+                      Rangkaian adat Jawa sarat ritual sakral berurutan: Siraman, Midodareni, Akad Nikah, Upacara Panggih (Balang Suruh, Ngidak Endhog, Sinduran, Kacar Kucur, Dulangan, Sungkeman) hingga Resepsi &amp; Kirab Pengantin. Membutuhkan liputan 6–9 jam dengan 2 crew agar momen sakral tidak terlewat.
+                    </p>
+                    <div id="recom-processions" class="text-xs text-gray-400 flex flex-wrap items-center gap-2 pt-1">
+                      <span class="text-gray-300 font-medium">Prosesi umum:</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-navy-card border border-navy-border text-gray-300">Akad Nikah</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-navy-card border border-navy-border text-gray-300">Upacara Panggih</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-navy-card border border-navy-border text-gray-300">Kacar-Kucur</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-navy-card border border-navy-border text-gray-300">Sungkeman</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-navy-card border border-navy-border text-gray-300">Kirab &amp; Resepsi</span>
+                    </div>
+                  </div>
+
+                  <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+                    <a id="recom-cta-btn" href="#book-visit" class="px-5 py-3 rounded-full bg-gold hover:bg-gold-hover text-navy text-xs sm:text-sm font-bold tracking-wider uppercase text-center transition-all duration-200 shadow-md">
+                      Pilih Paket Platinum Ini ➔
+                    </a>
+                    <span class="text-[11px] text-gray-400 text-center font-light">Formulir booking akan terisi otomatis</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
         </div>
 
         <!-- 3 Pricing Cards (Grid 3 Kolom di Desktop) -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
           
           <!-- PAKET 1: BASIC -->
-          <div class="relative rounded-3xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/50 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+          <div id="card-package-basic" class="relative rounded-3xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/50 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Starter</span>
                 <span class="px-3 py-1 rounded-full bg-slate-800 text-gray-300 text-xs font-medium">3 Jam</span>
               </div>
               <h3 class="font-serif italic text-3xl text-white mb-2">Basic</h3>
-              <p class="text-xs text-gray-400 mb-6 font-light">Ideal untuk akad nikah atau intimate blessing ceremony.</p>
+              <p class="text-xs text-gray-400 mb-4 font-light">Ideal untuk akad nikah atau intimate blessing ceremony.</p>
               
+              <!-- Tag Rekomendasi Adat -->
+              <div class="mb-6 p-3 rounded-xl bg-navy/70 border border-navy-border text-xs">
+                <div class="flex items-center gap-1.5 text-gold font-medium mb-1">
+                  <strong>Rekomendasi Akad/Adat:</strong>
+                </div>
+                <p class="text-gray-300 font-light leading-relaxed">
+                  Akad Nikah Simpel, Holy Matrimony Gereja, atau Intimate Ceremony tanpa resepsi panjang (Durasi 2–3 Jam).
+                </p>
+              </div>
+
               <!-- Harga -->
               <div class="flex items-baseline gap-1 mb-8 pb-6 border-b border-navy-border/70">
                 <span class="text-xs text-gold font-medium">Rp</span>
@@ -707,36 +779,54 @@
               </ul>
             </div>
 
-            <a 
-              href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20tertarik%20dengan%20Paket%20Basic%20(250K)" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="w-full py-3.5 px-6 rounded-full border border-gold/60 text-gold hover:bg-gold hover:text-navy text-center text-sm font-semibold tracking-wider uppercase transition-all duration-200">
-              Pilih Paket Basic
-            </a>
+            <div class="space-y-2.5">
+              <a 
+                href="#book-visit" 
+                data-choose-pkg="basic"
+                class="btn-choose-package w-full block py-3.5 px-6 rounded-full border border-gold/60 text-gold hover:bg-gold hover:text-navy text-center text-sm font-semibold tracking-wider uppercase transition-all duration-200">
+                Pilih Paket Basic
+              </a>
+              <a 
+                href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20tertarik%20dengan%20Paket%20Basic%20(250K)" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="block text-center text-xs text-gray-400 hover:text-gold transition-colors font-light">
+                Konsultasi via WhatsApp
+              </a>
+            </div>
           </div>
 
           <!-- PAKET 2: GOLD (MOST POPULAR) -->
-          <div class="relative rounded-3xl bg-navy-card/95 border-2 border-gold shadow-2xl p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 lg:-translate-y-3 z-20">
+          <div id="card-package-gold" class="relative rounded-3xl bg-navy-card/95 border-2 border-gold shadow-2xl p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 lg:-translate-y-3 z-20">
             <!-- Shimmering Best Seller Badge -->
-            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-navy text-[11px] font-bold tracking-widest uppercase shadow-lg flex items-center gap-1.5">
+            <div id="badge-package-gold" class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-navy text-[11px] font-bold tracking-widest uppercase shadow-lg flex items-center gap-1.5 whitespace-nowrap">
               <span>✦</span>
-              <span>MOST POPULAR</span>
+              <span>MOST POPULAR • REKOMENDASI ADAT SUNDA</span>
               <span>✦</span>
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-4 mt-2">
-                <span class="text-xs uppercase tracking-widest text-gold font-semibold">Rekomendasi Utama</span>
-                <span class="px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-semibold">5 Jam</span>
+                <span class="text-xs uppercase tracking-widest text-gold font-semibold">Favorit Pengantin</span>
+                <span class="px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-semibold">5 – 8 Jam</span>
               </div>
               <h3 class="font-serif italic text-3xl sm:text-4xl text-white mb-2">Gold</h3>
-              <p class="text-xs text-gray-300 mb-6 font-light">Pilihan favorit calon pengantin untuk akad hingga awal resepsi.</p>
+              <p class="text-xs text-gray-300 mb-4 font-light">Pilihan favorit calon pengantin untuk akad hingga awal resepsi.</p>
               
+              <!-- Tag Rekomendasi Adat -->
+              <div class="mb-6 p-3 rounded-xl bg-gold/10 border border-gold/40 text-xs">
+                <div class="flex items-center gap-1.5 text-gold font-semibold mb-1">
+                  <strong>Rekomendasi Akad/Adat:</strong>
+                </div>
+                <p class="text-gray-200 font-light leading-relaxed">
+                  Adat Sunda (Akad + Saweran + Huap Lingkung), Akad + Resepsi Modern, atau Adat Melayu (Durasi 5–8 Jam).
+                </p>
+              </div>
+
               <!-- Harga -->
               <div class="flex items-baseline gap-1 mb-8 pb-6 border-b border-navy-border/70">
                 <span class="text-xs text-gold font-medium">Rp</span>
-                <span class="text-4xl sm:text-5xl font-bold text-gold tracking-tight">400K</span>
+                <span class="text-4xl sm:text-5xl font-bold text-gold tracking-tight">500k</span>
                 <span class="text-xs text-gray-400 font-light ml-1">/ event</span>
               </div>
 
@@ -744,7 +834,7 @@
               <ul class="space-y-3.5 mb-8">
                 <li class="flex items-start gap-3 text-sm text-white font-medium">
                   <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Stand by 5 Jam</strong> (1 Crew WCC)</span>
+                  <span><strong>Stand by 5 – 8 Jam</strong> (1 Crew WCC)</span>
                 </li>
                 <li class="flex items-start gap-3 text-sm text-gray-200 font-light">
                   <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -773,25 +863,50 @@
               </ul>
             </div>
 
-            <a 
-              href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20tertarik%20dengan%20Paket%20Gold%20(400K)%20Most%20Popular" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="w-full py-3.5 px-6 rounded-full bg-gold hover:bg-gold-hover text-navy text-center text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg hover:shadow-xl">
-              Pilih Paket Gold
-            </a>
+            <div class="space-y-2.5">
+              <a 
+                href="#book-visit" 
+                data-choose-pkg="gold"
+                class="btn-choose-package w-full block py-3.5 px-6 rounded-full bg-gold hover:bg-gold-hover text-navy text-center text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg hover:shadow-xl">
+                Pilih Paket Gold
+              </a>
+              <a 
+                href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20tertarik%20dengan%20Paket%20Gold%20(400K)%20Most%20Popular" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="block text-center text-xs text-gray-400 hover:text-gold transition-colors font-light">
+                Konsultasi via WhatsApp
+              </a>
+            </div>
           </div>
 
           <!-- PAKET 3: PLATINUM -->
-          <div class="relative rounded-3xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/50 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+          <div id="card-package-platinum" class="relative rounded-3xl bg-navy-card/90 border border-navy-border/80 hover:border-gold/50 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+            <!-- Rekomendasi Badge (hidden initially, shown when Jawa/Minang/Batak active) -->
+            <div id="badge-package-platinum" class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-navy text-[11px] font-bold tracking-widest uppercase shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+              <span>✦</span>
+              <span>REKOMENDASI ADAT JAWA &amp; MINANG</span>
+              <span>✦</span>
+            </div>
+
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">VIP Coverage</span>
-                <span class="px-3 py-1 rounded-full bg-slate-800 text-gray-300 text-xs font-medium">Full Day</span>
+              <div class="flex items-center justify-between mb-4 mt-2">
+                <span class="text-xs uppercase tracking-widest text-gold font-semibold">VIP Coverage</span>
+                <span class="px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-semibold">6 – 9 Jam (Full Day)</span>
               </div>
               <h3 class="font-serif italic text-3xl text-white mb-2">Platinum</h3>
-              <p class="text-xs text-gray-400 mb-6 font-light">Dokumentasi penuh seharian dari persiapan, akad, hingga pesta resepsi.</p>
+              <p class="text-xs text-gray-400 mb-4 font-light">Dokumentasi penuh seharian dari persiapan, akad, hingga pesta resepsi.</p>
               
+              <!-- Tag Rekomendasi Adat -->
+              <div class="mb-6 p-3 rounded-xl bg-navy/70 border border-gold/30 text-xs">
+                <div class="flex items-center gap-1.5 text-gold font-medium mb-1">
+                  <strong>Rekomendasi Akad/Adat:</strong>
+                </div>
+                <p class="text-gray-300 font-light leading-relaxed">
+                  Adat Jawa Lengkap (Siraman/Akad + Panggih + Resepsi 6–9 Jam), Adat Minang (Baralek), Adat Batak &amp; Prosesi Tradisi Penuh.
+                </p>
+              </div>
+
               <!-- Harga -->
               <div class="flex items-baseline gap-1 mb-8 pb-6 border-b border-navy-border/70">
                 <span class="text-xs text-gold font-medium">Rp</span>
@@ -803,7 +918,7 @@
               <ul class="space-y-3.5 mb-8">
                 <li class="flex items-start gap-3 text-sm text-white font-medium">
                   <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Full Day Coverage</strong> (2 Crew WCC)</span>
+                  <span><strong>Full Day 6 – 9 Jam</strong> (2 Crew WCC)</span>
                 </li>
                 <li class="flex items-start gap-3 text-sm text-gray-300 font-light">
                   <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -832,13 +947,21 @@
               </ul>
             </div>
 
-            <a 
-              href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20tertarik%20dengan%20Paket%20Platinum%20(650K)" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="w-full py-3.5 px-6 rounded-full border border-gold/60 text-gold hover:bg-gold hover:text-navy text-center text-sm font-semibold tracking-wider uppercase transition-all duration-200">
-              Pilih Paket Platinum
-            </a>
+            <div class="space-y-2.5">
+              <a 
+                href="#book-visit" 
+                data-choose-pkg="platinum"
+                class="btn-choose-package w-full block py-3.5 px-6 rounded-full border border-gold/60 text-gold hover:bg-gold hover:text-navy text-center text-sm font-semibold tracking-wider uppercase transition-all duration-200">
+                Pilih Paket Platinum
+              </a>
+              <a 
+                href="https://wa.me/6285881248675?text=Halo%20Moment%20by%20Syl,%20saya%20tertarik%20dengan%20Paket%20Platinum%20(650K)" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="block text-center text-xs text-gray-400 hover:text-gold transition-colors font-light">
+                Konsultasi via WhatsApp
+              </a>
+            </div>
           </div>
 
         </div>
@@ -856,10 +979,10 @@
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-start max-w-7xl mx-auto">
           
-          <!-- KOLOM KIRI: DESKRIPSI & 3 LANGKAH RESERVASI (Col 7) -->
-          <div class="lg:col-span-7 flex flex-col items-start text-left">
+          <!-- KOLOM KIRI: DESKRIPSI & 3 LANGKAH RESERVASI (Col 6) -->
+          <div class="flex flex-col items-start text-left">
             <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-3">
               ✦ RESERVASI &amp; KONSULTASI ✦
             </p>
@@ -919,7 +1042,7 @@
             <div class="pt-6 border-t border-navy-border/70 w-full flex flex-wrap gap-6 text-xs text-gray-400 font-light">
               <div>
                 <span class="block text-gray-300 font-medium mb-0.5">Area Layanan:</span>
-                <span>Jabodetabek &amp; Luar Kota</span>
+                <span>Surakarta &amp; Sekitarnya</span>
               </div>
               <div>
                 <span class="block text-gray-300 font-medium mb-0.5">Konsultasi Online:</span>
@@ -929,8 +1052,8 @@
 
           </div>
 
-          <!-- KOLOM KANAN: FORMULIR RESERVASI CEPAT (Col 5) -->
-          <div class="lg:col-span-5 w-full">
+          <!-- KOLOM KANAN: FORMULIR RESERVASI CEPAT (Col 6) -->
+          <div class="w-full">
             <div class="rounded-3xl bg-navy-card/95 border border-navy-border/80 shadow-2xl p-7 sm:p-9 relative">
               
               <div class="mb-6">
@@ -970,21 +1093,71 @@
                     type="text" 
                     id="book-venue" 
                     required 
-                    placeholder="Contoh: Jakarta Selatan / Menara 165"
+                    placeholder="Contoh: Surakarta / Hotel Alila"
                     class="w-full px-4 py-3 rounded-xl bg-navy/80 border border-navy-border text-white text-sm placeholder-gray-500 focus:outline-none focus:border-gold transition-colors"
+                  >
+                </div>
+
+                <!-- Gaya Adat Pernikahan -->
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="book-adat" class="block text-xs font-medium text-gray-300 uppercase tracking-wider">Gaya Adat Pernikahan</label>
+                    <span class="text-[11px] text-gold font-light">Pilih Tradisi Anda</span>
+                  </div>
+                  <select 
+                    id="book-adat" 
+                    class="w-full px-4 py-3 rounded-xl bg-navy/80 border border-navy-border text-white text-sm focus:outline-none focus:border-gold transition-colors">
+                    <option value="jawa" selected>Adat Jawa (Solo / Yogyakarta) — Est. 6–9 Jam</option>
+                    <option value="sunda">Adat Sunda — Est. 5–8 Jam</option>
+                    <option value="minang">Adat Minang (Padang) — Est. 6–9 Jam</option>
+                    <option value="modern">Modern / Holy Matrimony / Nasional — Est. 3–5 Jam</option>
+                    <option value="batak">Adat Batak — Est. 7–10 Jam (Full Day)</option>
+                    <option value="palembang">Adat Palembang / Melayu — Est. 5–8 Jam</option>
+                    <option value="bugis">Adat Bugis / Makassar — Est. 6–9 Jam</option>
+                    <option value="lainnya">Adat Lainnya / Campuran (Custom)</option>
+                  </select>
+                </div>
+
+                <!-- Dynamic Adat Recommendation Notice -->
+                <div id="form-adat-recommendation" class="p-3 rounded-xl bg-gold/10 border border-gold/30 text-xs text-gold flex items-start gap-2.5">
+                  <span class="text-base shrink-0">&#x1F4A1;</span>
+                  <p id="form-adat-recommendation-text" class="leading-relaxed">
+                    Rekomendasi untuk <strong>Adat Jawa (6–9 Jam)</strong>: Disarankan memilih <strong>Paket Platinum (650K)</strong> agar seluruh prosesi Panggih &amp; Resepsi terabadikan maksimal oleh 2 crew.
+                  </p>
+                </div>
+
+                <!-- Pilihan Rangkaian Prosesi Nikahan -->
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="block text-xs font-medium text-gray-300 uppercase tracking-wider">Rangkaian Prosesi yang Ingin Diliput</label>
+                    <span class="text-[11px] text-gray-400 font-light">Centang yang ingin difilmkan</span>
+                  </div>
+                  <div id="procession-checkbox-group" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-navy/80 border border-navy-border/90">
+                    <!-- Checkbox item di-render dinamis oleh JavaScript berdasarkan book-adat -->
+                  </div>
+                </div>
+
+                <!-- Catatan Prosesi Khusus (Opsional) -->
+                <div>
+                  <label for="book-notes" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Catatan Prosesi Khusus / Rundown (Opsional)</label>
+                  <input 
+                    type="text" 
+                    id="book-notes" 
+                    placeholder="Contoh: Ada sungkeman kakek nenek, atau prosesi khusus keluarga"
+                    class="w-full px-4 py-2.5 rounded-xl bg-navy/80 border border-navy-border text-white text-xs placeholder-gray-500 focus:outline-none focus:border-gold transition-colors"
                   >
                 </div>
 
                 <!-- Pilihan Paket -->
                 <div>
-                  <label for="book-package" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Pilihan Paket</label>
+                  <label for="book-package" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Pilihan Paket Layanan</label>
                   <select 
                     id="book-package" 
                     class="w-full px-4 py-3 rounded-xl bg-navy/80 border border-navy-border text-white text-sm focus:outline-none focus:border-gold transition-colors">
-                    <option value="Paket Gold (Most Popular - 400K)">Paket Gold (Most Popular - 400K)</option>
-                    <option value="Paket Basic (Starter - 250K)">Paket Basic (Starter - 250K)</option>
-                    <option value="Paket Platinum (Full Day - 650K)">Paket Platinum (Full Day - 650K)</option>
-                    <option value="Custom / Belum Yakin (Konsultasi Dulu)">Custom / Belum Yakin (Konsultasi Dulu)</option>
+                    <option value="Paket Platinum (Full Day 6-9 Jam - 650K)" selected>Paket Platinum (6–9 Jam / Full Day - 650K) — Rekomendasi Adat Jawa &amp; Minang</option>
+                    <option value="Paket Gold (Most Popular 5-8 Jam - 400K)">Paket Gold (5–8 Jam - 400K) — Rekomendasi Adat Sunda &amp; Modern</option>
+                    <option value="Paket Basic (Starter 3 Jam - 250K)">Paket Basic (3 Jam - 250K) — Rekomendasi Akad / Intimate Holy Matrimony</option>
+                    <option value="Custom / Belum Yakin (Konsultasi Dulu)">Custom / Belum Yakin (Konsultasi Dulu via WhatsApp)</option>
                   </select>
                 </div>
 
@@ -1160,7 +1333,7 @@
               </svg>
               <div>
                 <span class="block text-white text-xs font-medium">Domisili:</span>
-                <span class="text-xs text-gray-400">Jakarta, Bogor, Depok, Tangerang, Bekasi (Jabodetabek)</span>
+                <span class="text-xs text-gray-400">Surakarta, Sukoharjo, Karanganyar, Klaten, Wonogiri, Sragen, Boyolali (Solo Raya)</span>
               </div>
             </li>
             <li class="flex items-start gap-2.5">

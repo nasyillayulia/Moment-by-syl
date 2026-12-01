@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
@@ -77,41 +77,10 @@
             Tentang Kami
           </a>
 
-          <!-- Menu Blog dengan Dropdown -->
-          <div class="relative group" id="blog-dropdown-wrapper">
-            <button 
-              id="blog-dropdown-btn" 
-              type="button" 
-              class="flex items-center gap-1.5 text-sm lg:text-base font-normal text-gray-300 hover:text-gold transition-colors focus:outline-none"
-              aria-expanded="false" 
-              aria-haspopup="true">
-              <span>Blog</span>
-              <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            <div 
-              id="blog-dropdown-menu"
-              class="absolute left-0 mt-2 w-56 rounded-lg bg-navy-card/95 backdrop-blur-md shadow-2xl border border-navy-border py-2 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
-              <a href="blog-why-us.html" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
-                ✦ Why Us?
-              </a>
-              <a href="blog.html?category=tips-guide" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
-                ✦ Tips &amp; Guide
-              </a>
-              <a href="blog.html?category=wedding-trends" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
-                ✦ Wedding Trends
-              </a>
-              <a href="blog.html?category=inspiration" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-navy-border/40 transition-colors">
-                ✦ Inspiration
-              </a>
-              <div class="border-t border-navy-border/60 my-1"></div>
-              <a href="blog.html" class="block px-4 py-2 text-xs text-gray-400 hover:text-gold transition-colors">
-                Lihat Semua Artikel →
-              </a>
-            </div>
-          </div>
+          <!-- Menu Blog (Link Langsung) -->
+          <a href="blog.html" class="text-sm lg:text-base font-normal text-gray-300 hover:text-gold transition-colors">
+            Blog
+          </a>
 
           <a href="index.html#layanan" class="text-sm lg:text-base font-normal text-gray-300 hover:text-gold transition-colors">
             Layanan
@@ -205,9 +174,26 @@
   <main class="flex-grow">
     
     <!-- HEADER SECTION & BREADCRUMB -->
-    <section class="pt-12 sm:pt-16 pb-10 border-b border-navy-border/60 bg-gradient-to-b from-navy-dark via-navy to-navy relative overflow-hidden">
+    <section class="pt-12 sm:pt-16 pb-10 border-b border-navy-border/60 relative overflow-hidden">
+
+      <!-- VIDEO BACKGROUND -->
+      <video
+        id="hero-video-bg"
+        class="absolute inset-0 w-full h-full object-cover"
+        src="assets/video 1.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        style="z-index: 0;"
+      ></video>
+
+      <!-- Overlay gelap agar teks tetap terbaca -->
+      <div class="absolute inset-0 bg-navy/70 backdrop-blur-[1px]" style="z-index: 1;"></div>
+
       <!-- Watermark Halus -->
-      <div class="absolute inset-0 pointer-events-none opacity-[0.05] flex items-center justify-center -z-0">
+      <div class="absolute inset-0 pointer-events-none opacity-[0.04] flex items-center justify-center" style="z-index: 2;">
         <svg class="w-[800px] h-[800px] text-white" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width="1.2">
           <circle cx="250" cy="250" r="30" stroke-dasharray="4 2" />
           <path d="M250,220 C240,160 210,130 180,150 C150,170 170,220 220,240" />
@@ -217,7 +203,22 @@
         </svg>
       </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <!-- Tombol Mute/Unmute Audio -->
+      <button
+        id="audio-toggle-btn"
+        type="button"
+        class="absolute bottom-5 right-5 flex items-center gap-2 px-4 py-2 rounded-full bg-navy/70 hover:bg-navy/90 border border-white/20 text-white/80 hover:text-white backdrop-blur-md transition-all duration-200 cursor-pointer"
+        style="z-index: 10;"
+        title="Toggle Audio"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+        </svg>
+        <span class="text-xs font-medium">Suara Off</span>
+      </button>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" style="position: relative; z-index: 3;">
         <!-- Breadcrumb -->
         <nav class="flex items-center justify-center text-xs text-gray-400 mb-6 gap-2" aria-label="Breadcrumb">
           <a href="index.html" class="hover:text-gold transition-colors flex items-center gap-1">
@@ -394,6 +395,85 @@
       </div>
     </section>
 
+    <!-- ========================================================
+         VIDEO SECTION — Karya Kami (Seperti referensi Sage Cafe)
+         ======================================================== -->
+    <section class="py-16 sm:py-20 bg-navy border-t border-navy-border/50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Label & Heading -->
+        <p class="text-xs uppercase tracking-[0.25em] font-semibold text-gold mb-3">✦ Lihat &amp; Rasakan ✦</p>
+        <h2 class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-white mb-10 max-w-2xl leading-tight">
+          Setiap Momen, <em class="not-italic text-gold">Terabadikan Selamanya.</em>
+        </h2>
+
+        <!-- Video Player Box — 16:9 seperti referensi -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black" style="aspect-ratio: 16/9;">
+
+          <video
+            id="section-video-2"
+            class="w-full h-full object-cover"
+            src="assets/video 2.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+
+          <!-- Overlay gradien bawah -->
+          <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+
+          <!-- Custom Controls Bar -->
+          <div class="absolute inset-x-0 bottom-0 flex items-center gap-3 px-5 py-4">
+
+            <!-- Play / Pause -->
+            <button
+              id="sv2-playpause"
+              onclick="(function(){var v=document.getElementById('section-video-2');if(v.paused){v.play();document.getElementById('sv2-playpause').innerHTML='<svg class=\'w-5 h-5\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M6 19h4V5H6v14zm8-14v14h4V5h-4z\'/></svg>';}else{v.pause();document.getElementById('sv2-playpause').innerHTML='<svg class=\'w-5 h-5\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M8 5v14l11-7z\'/></svg>';}})()"
+              class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200 shrink-0"
+              title="Pause"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+
+            <!-- Progress bar -->
+            <div class="flex-1 relative h-1.5 bg-white/20 rounded-full cursor-pointer overflow-hidden" id="sv2-progress-bar"
+              onclick="(function(e){var v=document.getElementById('section-video-2');var bar=document.getElementById('sv2-progress-bar');var rect=bar.getBoundingClientRect();var pct=(e.clientX-rect.left)/rect.width;v.currentTime=pct*v.duration;})(event)">
+              <div id="sv2-progress-fill" class="h-full bg-gold rounded-full transition-none" style="width:0%"></div>
+            </div>
+
+            <!-- Mute / Unmute -->
+            <button
+              id="sv2-mute"
+              type="button"
+              class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200 shrink-0"
+              title="Mute / Unmute"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-3.536-9.536A5 5 0 018 12m7.536-3.536A8 8 0 0120 12a8 8 0 01-4.464 5.536"/>
+              </svg>
+            </button>
+
+            <!-- Fullscreen -->
+            <button
+              onclick="(function(){var v=document.getElementById('section-video-2');if(document.fullscreenElement){document.exitFullscreen();}else{v.closest('.relative').requestFullscreen();}})()"
+              class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200 shrink-0"
+              title="Fullscreen"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <!-- ========================================================
@@ -554,5 +634,154 @@
   </div>
 
   <script src="js/main.js"></script>
+
+  <!-- VIDEO BACKGROUND: Autoplay + Audio Logic -->
+  <script>
+    (function () {
+      const video = document.getElementById('hero-video-bg');
+      const audioBtn = document.getElementById('audio-toggle-btn');
+      if (!video) return;
+
+      const ICON_ON =
+        '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-3.536-9.536A5 5 0 018 12m7.536-3.536A8 8 0 0120 12a8 8 0 01-4.464 5.536"/></svg>' +
+        '<span class="text-xs font-medium">Suara On</span>';
+      const ICON_OFF =
+        '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>' +
+        '<span class="text-xs font-medium">Suara Off</span>';
+
+      let audioUnlocked = false;
+
+      function renderAudioButton(isMuted) {
+        if (audioBtn) {
+          audioBtn.innerHTML = isMuted ? ICON_OFF : ICON_ON;
+        }
+      }
+
+      // Coba autoplay langsung dengan suara; jika diblokir browser, fallback ke muted lalu aktifkan saat interaksi pertama
+      video.muted = false;
+      video.play().then(function () {
+        audioUnlocked = true;
+        renderAudioButton(false);
+      }).catch(function () {
+        video.muted = true;
+        renderAudioButton(true);
+        video.play().catch(function () {});
+      });
+
+      function unmuteVideo() {
+        video.muted = false;
+        video.play().then(function () {
+          audioUnlocked = true;
+          renderAudioButton(false);
+        }).catch(function () {
+          video.muted = true;
+          renderAudioButton(true);
+        });
+      }
+
+      if (audioBtn) {
+        audioBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          audioUnlocked = true;
+          if (video.muted) {
+            unmuteVideo();
+          } else {
+            video.muted = true;
+            renderAudioButton(true);
+          }
+        });
+      }
+
+      function handleFirstGesture() {
+        if (!audioUnlocked && video.muted) {
+          unmuteVideo();
+        }
+        ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evt) {
+          document.removeEventListener(evt, handleFirstGesture, { capture: true });
+        });
+      }
+
+      ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evt) {
+        document.addEventListener(evt, handleFirstGesture, { capture: true, once: true });
+      });
+    })();
+  </script>
+
+  <!-- SECTION VIDEO 2: Autoplay + Audio + Progress Bar -->
+  <script>
+    (function () {
+      var v2 = document.getElementById('section-video-2');
+      var muteBtn = document.getElementById('sv2-mute');
+      if (!v2) return;
+
+      var ICON_ON = '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-3.536-9.536A5 5 0 018 12m7.536-3.536A8 8 0 0120 12a8 8 0 01-4.464 5.536"/></svg>';
+      var ICON_OFF = '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>';
+      var audioUnlocked2 = false;
+
+      function renderMuteBtn(isMuted) {
+        if (muteBtn) {
+          muteBtn.innerHTML = isMuted ? ICON_OFF : ICON_ON;
+          muteBtn.title = isMuted ? 'Aktifkan Suara' : 'Matikan Suara';
+        }
+      }
+
+      // Update progress bar
+      v2.addEventListener('timeupdate', function () {
+        var pct = v2.duration ? (v2.currentTime / v2.duration) * 100 : 0;
+        var fill = document.getElementById('sv2-progress-fill');
+        if (fill) fill.style.width = pct + '%';
+      });
+
+      function unmuteVideo2() {
+        v2.muted = false;
+        v2.play().then(function () {
+          audioUnlocked2 = true;
+          renderMuteBtn(false);
+        }).catch(function () {
+          v2.muted = true;
+          renderMuteBtn(true);
+        });
+      }
+
+      // Coba autoplay langsung dengan suara; fallback ke muted jika diblokir browser
+      v2.muted = false;
+      v2.play().then(function () {
+        audioUnlocked2 = true;
+        renderMuteBtn(false);
+      }).catch(function () {
+        v2.muted = true;
+        renderMuteBtn(true);
+        v2.play().catch(function () {});
+      });
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          audioUnlocked2 = true;
+          if (v2.muted) {
+            unmuteVideo2();
+          } else {
+            v2.muted = true;
+            renderMuteBtn(true);
+          }
+        });
+      }
+
+      function handleFirstGesture2() {
+        if (!audioUnlocked2 && v2.muted) {
+          unmuteVideo2();
+        }
+        ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evt) {
+          document.removeEventListener(evt, handleFirstGesture2, { capture: true });
+        });
+      }
+
+      ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evt) {
+        document.addEventListener(evt, handleFirstGesture2, { capture: true, once: true });
+      });
+    })();
+  </script>
 </body>
 </html>

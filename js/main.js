@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Adat Jawa (Solo / Yogyakarta)',
       duration: '6 – 9 Jam (Full Day)',
       packageKey: 'platinum',
-      packageValue: 'Paket Platinum (Full Day 6-9 Jam - 650K)',
+      packageValue: 'Paket Platinum (Full Day 6-9 Jam - 850K)',
       badgePkg: '🎯 Rekomendasi: Paket Platinum (Full Day)',
       ctaText: 'Pilih Paket Platinum (Adat Jawa) ➔',
       summary: 'Rangkaian prosesi tradisi Jawa sarat ritual sakral berurutan: Siraman, Midodareni, Akad Nikah, Upacara Panggih (Balang Suruh, Ngidak Endhog, Sinduran, Kacar Kucur, Dulangan, Sungkeman) hingga Resepsi & Kirab Pengantin. Membutuhkan liputan 6–9 jam dengan 2 crew agar momen sakral tidak terlewat.',
@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Adat Sunda',
       duration: '5 – 8 Jam',
       packageKey: 'gold',
-      packageValue: 'Paket Gold (Most Popular 5-8 Jam - 400K)',
+      packageValue: 'Paket Gold (Most Popular 5-8 Jam - 680K)',
       badgePkg: '🎯 Rekomendasi: Paket Gold (5–8 Jam)',
       ctaText: 'Pilih Paket Gold (Adat Sunda) ➔',
       summary: 'Prosesi adat Sunda sarat kehangatan dan keceriaan pasca-akad: Sungkeman, Saweran, Meuleum Harupat, Nincak Endog, hingga Huap Lingkung & Pabetot Bakakak Hayam. Durasi 5–8 jam pada Paket Gold adalah pilihan paling pas dan favorit pengantin.',
@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Adat Minang (Padang)',
       duration: '6 – 9 Jam',
       packageKey: 'platinum',
-      packageValue: 'Paket Platinum (Full Day 6-9 Jam - 650K)',
+      packageValue: 'Paket Platinum (Full Day 6-9 Jam - 850K)',
       badgePkg: '🎯 Rekomendasi: Paket Platinum (6–9 Jam)',
       ctaText: 'Pilih Paket Platinum (Adat Minang) ➔',
       summary: 'Pernikahan adat Minangkabau kental dengan kemewahan budaya, arak-arakan Manjapuik Marapulai, Tari Pasambahan, Basandiang di pelaminan megah berjam-gadang, hingga pesta resepsi Baralek yang meriah.',
@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Modern / Holy Matrimony / Nasional',
       duration: '3 – 5 Jam',
       packageKey: 'gold',
-      packageValue: 'Paket Gold (Most Popular 5-8 Jam - 400K)',
+      packageValue: 'Paket Gold (Most Popular 5-8 Jam - 680K)',
       badgePkg: '🎯 Rekomendasi: Paket Gold (atau Basic untuk Intimate)',
       ctaText: 'Pilih Paket Gold / Basic ➔',
       summary: 'Pemberkatan gereja (Holy Matrimony) atau akad pernikahan minimalis dengan alur dinamis dan visual estetik: Vow exchange, photo session intimate, Tea Ceremony (Teapai), serta pesta cocktail/dinner santai.',
@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Adat Batak & Tradisi Panjang',
       duration: '7 – 10 Jam (Full Day)',
       packageKey: 'platinum',
-      packageValue: 'Paket Platinum (Full Day 6-9 Jam - 650K)',
+      packageValue: 'Paket Platinum (Full Day 6-9 Jam - 850K)',
       badgePkg: '🎯 Rekomendasi: Paket Platinum (Full Day)',
       ctaText: 'Pilih Paket Platinum (Adat Batak) ➔',
       summary: 'Tradisi adat Batak memiliki tata urutan ritual sakral yang panjang dan melibatkan seluruh rumpun keluarga besar, dari pemberkatan gereja hingga Pesta Adat Unjuk dan Mangulosi seharian penuh.',
@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Adat Palembang / Melayu',
       duration: '5 – 8 Jam',
       packageKey: 'gold',
-      packageValue: 'Paket Gold (Most Popular 5-8 Jam - 400K)',
+      packageValue: 'Paket Gold (Most Popular 5-8 Jam - 680K)',
       badgePkg: '🎯 Rekomendasi: Paket Gold (5–8 Jam)',
       ctaText: 'Pilih Paket Gold (Adat Palembang/Melayu) ➔',
       summary: 'Keanggunan busana Aesan Gede khas Palembang, Tari Sambut Gending Sriwijaya, prosesi Cacap-cacapan & Suap-suapan yang sakral serta jamuan resepsi hangat bersama kerabat.',
@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Adat Bugis / Makassar',
       duration: '6 – 9 Jam',
       packageKey: 'platinum',
-      packageValue: 'Paket Platinum (Full Day 6-9 Jam - 650K)',
+      packageValue: 'Paket Platinum (Full Day 6-9 Jam - 850K)',
       badgePkg: '🎯 Rekomendasi: Paket Platinum (6–9 Jam)',
       ctaText: 'Pilih Paket Platinum (Adat Bugis) ➔',
       summary: 'Tradisi luhur suku Bugis Makassar dengan kemegahan Baju Bodo, ritual Mappacci, arak-arakan pengantin, hingga prosesi Madduppa Botting dan Mappasikarawa yang sakral.',
@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Adat Lainnya / Campuran (Custom)',
       duration: 'Fleksibel',
       packageKey: 'gold',
-      packageValue: 'Paket Gold (Most Popular 5-8 Jam - 400K)',
+      packageValue: 'Paket Gold (Most Popular 5-8 Jam - 680K)',
       badgePkg: '🎯 Rekomendasi: Paket Gold / Platinum',
       ctaText: 'Pilih Paket Ini & Konsultasi ➔',
       summary: 'Kombinasi dua tradisi keluarga yang dipersonalisasi khusus. Bebas menentukan rangkaian acara dan prosesi yang ingin diabadikan dalam konten video vertikal estetik siap tayang.',
@@ -517,9 +517,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pkgKey === 'basic') {
           bookPackageSelect.value = 'Paket Basic (Starter 3 Jam - 250K)';
         } else if (pkgKey === 'gold') {
-          bookPackageSelect.value = 'Paket Gold (Most Popular 5-8 Jam - 400K)';
+          bookPackageSelect.value = 'Paket Gold (Most Popular 5-8 Jam - 680K)';
         } else if (pkgKey === 'platinum') {
-          bookPackageSelect.value = 'Paket Platinum (Full Day 6-9 Jam - 650K)';
+          bookPackageSelect.value = 'Paket Platinum (Full Day 6-9 Jam - 850K)';
         }
       }
       const bookSection = document.getElementById('book-visit');
